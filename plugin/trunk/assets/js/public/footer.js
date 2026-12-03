@@ -25,6 +25,13 @@
     const initialFocus = dialog.querySelector('[data-er-initial-focus]') || closeButton;
     const date = dialog.querySelector('[data-er-modal-date]');
     const recorded = dialog.querySelector('[data-er-modal-recorded]');
+    const sourceLink = dialog.querySelector('[data-er-modal-source]');
+    const sourceName = dialog.querySelector('[data-er-modal-source-name]');
+    const sourceLabel = dialog.querySelector('[data-er-source-api-label]');
+    const originalLabel = sourceLabel && sourceLabel.textContent;
+    const apiCredit = dialog.querySelector('.er-dialog-api');
+    const apiFooter = apiCredit && apiCredit.parentElement;
+    const apiLink = apiCredit && apiCredit.querySelector('a[href]');
     const formatter = new Intl.DateTimeFormat('en-GB', {
         day: '2-digit', month: 'short', year: 'numeric',
         hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'UTC'
@@ -66,11 +73,20 @@
             if (scrollLocked) { finishClose(); }
             const timestamp = button.querySelector('time');
             const value = timestamp && timestamp.dateTime;
-            const sourceLink = dialog.querySelector('[data-er-modal-source]');
             sourceLink.removeAttribute('href');
-            dialog.querySelector('[data-er-modal-source-name]').textContent = button.dataset.sourceName || messages.unknownSource || 'Unknown source';
+            sourceName.textContent = button.dataset.sourceName || messages.unknownSource || 'Unknown source';
             if (/^https?:\/\//i.test(button.dataset.sourceUrl || '')) {
                 sourceLink.href = button.dataset.sourceUrl;
+            }
+            if (sourceLabel && apiLink) {
+                const combined = sourceLink.href === apiLink.href;
+                sourceLabel.textContent = combined ? sourceLabel.dataset.erSourceApiLabel : originalLabel;
+                if (combined) {
+                    sourceName.textContent = apiLink.querySelector('.er-dialog-link-label').textContent;
+                    apiCredit.remove();
+                } else if (!apiCredit.parentNode) {
+                    apiFooter.appendChild(apiCredit);
+                }
             }
             setTimestamp(date, value);
             setTimestamp(recorded, button.dataset.recordedAt);

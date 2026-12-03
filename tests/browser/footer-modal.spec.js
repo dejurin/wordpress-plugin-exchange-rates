@@ -29,6 +29,37 @@ test.beforeEach(async ({ page, baseURL }) => {
   await page.route('**/*', route => new URL(route.request().url()).origin === new URL(baseURL).origin ? route.continue() : route.abort());
 });
 
+test('shared dialog combines only the identical source and API destination', async ({ page }) => {
+  await page.goto('/?er-bidi-test=1');
+  const openers = page.locator('[data-er-info]');
+  const api = 'https://currencyrate.today/';
+  const bank = 'https://www.ecb.europa.eu/';
+  const dialog = page.locator('#exchange-rates-information');
+  for (const [index, url, name, expectedTitle] of [
+    [0, api, 'CurrencyRate.Today', 'Source/API:'],
+    [1, bank, 'European Central Bank', 'Source'],
+    [2, '', 'Unknown source', 'Source'],
+    [0, api, 'CurrencyRate.Today', 'Source/API:'],
+  ]) {
+    const opener = openers.nth(index);
+    await opener.evaluate((button, source) => {
+      button.dataset.sourceName = source.name;
+      button.dataset.sourceUrl = source.url;
+    }, { name, url });
+    await opener.press('Enter');
+    await expect(dialog.locator('dt').first()).toHaveText(expectedTitle);
+    await expect(dialog.locator('[data-er-modal-source-name]')).toHaveText(url === api ? 'CurrencyRate' : name);
+    await expect(dialog.locator('a[href="' + api + '"]')).toHaveCount(1);
+    await expect(dialog.locator('.er-dialog-api a[href]')).toHaveCount(url === api ? 0 : 1);
+    if (url) await expect(dialog.locator('[data-er-modal-source]')).toHaveAttribute('href', url);
+    else await expect(dialog.locator('[data-er-modal-source]')).not.toHaveAttribute('href');
+    await dialog.locator('h2').press('Shift+Tab');
+    await expect(dialog.locator('a[href]').last()).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(opener).toBeFocused();
+  }
+});
+
 for (const width of [320, 390, 1064]) {
   test(`shared information dialog: all widgets, ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
@@ -49,7 +80,8 @@ for (const width of [320, 390, 1064]) {
       await expect(dialog.locator('h2')).toBeFocused();
       await expect(dialog.locator('[data-er-modal-date]')).toHaveAttribute('datetime', new Date(date).toISOString());
       await expect(dialog.locator('[data-er-modal-date]')).toContainText('UTC');
-      await expect(dialog.locator('.er-dialog-details dt')).toHaveText(['Source', 'Check:', 'Latest change:']);
+      const sameProvider = await opener.getAttribute('data-source-url') === 'https://currencyrate.today/';
+      await expect(dialog.locator('.er-dialog-details dt')).toHaveText([sameProvider ? 'Source/API:' : 'Source', 'Check:', 'Latest change:']);
       await expect(dialog.locator('[data-er-modal-recorded]')).toHaveAttribute('datetime', new Date(await opener.getAttribute('data-recorded-at')).toISOString());
       for (const row of await dialog.locator('.er-dialog-details > div').all()) {
         expect(await row.evaluate(node => {

@@ -97,6 +97,7 @@ check_footer( 0 === $modal_xpath->query( '//a[contains(., "[WP_ExchangeRates]")]
 check_footer( 3 === $modal_xpath->query( '//a' )->length && 2 === $modal_xpath->query( '//a[@href]' )->length, 'Shared dialog preserves link count and initially inert source link' );
 check_footer( 1 === $modal_xpath->query( '//a[@href="https://wordpress.org/plugins/exchange-rates/" and @target="_blank" and @rel="noreferrer noopener nofollow"]' )->length, 'Shared plugin backlink attributes are unchanged' );
 check_footer( 1 === $modal_xpath->query( '//a[@href="https://currencyrate.today/" and @target="_blank" and @rel="noreferrer noopener nofollow"]' )->length, 'Shared API backlink attributes are unchanged' );
+check_footer( 1 === $modal_xpath->query( '//dt[@data-er-source-api-label="Source/API:" and text()="Source"]' )->length, 'The shared source row supplies both labels for the active widget' );
 check_footer( false !== strpos( $modal, '1.5.0' ), 'Plugin version comes from runtime' );
 check_footer( 1 === preg_match( '/<dt[^>]*>Check:<\/dt><dd><time data-er-modal-recorded>/', $modal ), 'Published Check label retains the saved-entry timestamp' );
 check_footer( 1 === preg_match( '/<dt[^>]*>Latest change:<\/dt><dd><time data-er-modal-date>/', $modal ), 'Published Latest change label retains the source timestamp' );

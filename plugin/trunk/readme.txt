@@ -166,6 +166,12 @@ Deleting the plugin through the WordPress Plugins screen removes its settings, w
 
 To update, reinstall, or roll back while preserving your configuration, replace the plugin files without deleting the plugin through WordPress first. Back up your database before uninstalling.
 
+= What happens when I install an older version? =
+
+Replacing an active 1.5.0 with an older ZIP through the WordPress installer leaves the plugin deactivated and removes its default background-update jobs. Click Activate after replacement so the older version creates its own update schedule. Your settings, saved rates, widgets, and shortcode content are preserved; displays require the plugin to be active.
+
+For file replacement outside the WordPress installer, deactivate the current version before replacing its files, then activate the older version.
+
 = Can I use shortcodes in posts and pages? =
 
 Yes. In the block editor, add a Shortcode block and paste the shortcode into it.
@@ -567,8 +573,9 @@ Alternative market rates, such as Argentina's dollar blue, are selected through 
 == Changelog ==
 
 = 1.5.0 =
-* New compact attribution footers for exchange-rate tables, converters and badges, with consistent source abbreviations.
-* New shared Data details dialog with source links, separate rate and saved dates, disclaimer and plugin/API attribution.
+* Leave older versions deactivated after a WordPress ZIP downgrade; manual activation restores the older version's update schedule without changing saved configuration.
+* Add compact attribution footers with consistent spacing for tables, converters and badges. Badge dates retain the theme's text color for readability.
+* Add a shared Data details dialog with separate rate and saved dates, a disclaimer and source attribution. When CurrencyRate also provides the source, one link identifies both the source and API.
 * Footer dates use the visitor's time zone; detailed timestamps remain in UTC.
 * Improved keyboard access, accessible control names, result and error announcements, and badge/trend descriptions.
 * Preserve explicit zero amounts, existing saved settings and shortcode/widget configurations.

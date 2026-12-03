@@ -358,7 +358,8 @@ msgstr ""
 msgid "Every 30 minutes"
 msgstr ""
 
-#: src/Deactivation.php:15
+#: src/Deactivation.php:17
+#: src/Deactivation.php:57
 msgid "Unable to cancel exchange-rate updates. Please try deactivating the plugin again."
 msgstr ""
 
@@ -1933,88 +1934,88 @@ msgstr ""
 msgid "Changes col:"
 msgstr ""
 
-#: src/Plugin.php:88
+#: src/Plugin.php:89
 msgid "Enter a valid amount using a dot for decimals."
 msgstr ""
 
-#: src/Plugin.php:89
+#: src/Plugin.php:90
 msgid "Unable to calculate. Enter a valid amount."
 msgstr ""
 
-#: src/Plugin.php:90
+#: src/Plugin.php:91
 msgid "unavailable"
 msgstr ""
 
-#: src/Plugin.php:91
+#: src/Plugin.php:92
 #: src/Service/Footer.php:49
 #: src/Service/Footer.php:77
 #: src/Service/Footer.php:78
 msgid "Not available"
 msgstr ""
 
-#: src/Plugin.php:92
+#: src/Plugin.php:93
 #: src/Service/Footer.php:39
 #: src/Widgets/Converter.php:93
 msgid "Unknown source"
 msgstr ""
 
-#: src/Plugin.php:93
+#: src/Plugin.php:94
 #: src/Service/Footer.php:46
 msgid "Data details and disclaimer"
 msgstr ""
 
-#: src/Plugin.php:94
+#: src/Plugin.php:95
 msgid "Rate date"
 msgstr ""
 
 #. translators: %s: ISO currency code.
-#: src/Plugin.php:96
 #, php-format
+#: src/Plugin.php:97
 msgid "Amount in %s"
 msgstr ""
 
-#: src/Plugin.php:97
+#: src/Plugin.php:98
 msgid "Amount in each listed currency"
 msgstr ""
 
 #. translators: %s: ISO currency code.
-#: src/Plugin.php:99
-#: src/Shortcodes/Badge.php:312
 #, php-format
+#: src/Plugin.php:100
+#: src/Shortcodes/Badge.php:312
 msgid "Exchange rates in %s"
 msgstr ""
 
 #. translators: %s: ISO currency code.
-#: src/Plugin.php:101
-#: src/Shortcodes/Badge.php:312
 #, php-format
+#: src/Plugin.php:102
+#: src/Shortcodes/Badge.php:312
 msgid "Exchange rates for %s"
 msgstr ""
 
 #. translators: 1: amount, 2: ISO currency code.
-#: src/Plugin.php:103
 #, php-format
+#: src/Plugin.php:104
 msgid "Rates for %1$s %2$s."
 msgstr ""
 
 #. translators: %s: ISO currency code.
-#: src/Plugin.php:105
 #, php-format
+#: src/Plugin.php:106
 msgid "%s previous close"
 msgstr ""
 
-#: src/Plugin.php:106
+#: src/Plugin.php:107
 msgid "Scroll horizontally to see all columns."
 msgstr ""
 
-#: src/Plugin.php:107
+#: src/Plugin.php:108
 msgid "Exchange rates, horizontally scrollable"
 msgstr ""
 
 #. translators: 1: amount, 2: source currency, 3: result, 4: target currency.
-#: src/Plugin.php:109
-#: src/Shortcodes/Badge.php:273
 #, php-format
+#: src/Plugin.php:110
+#: src/Shortcodes/Badge.php:273
 msgid "%1$s %2$s equals %3$s %4$s"
 msgstr ""
 
@@ -2106,6 +2107,10 @@ msgstr ""
 
 #: src/Service/Footer.php:76
 msgid "Source"
+msgstr ""
+
+#: src/Service/Footer.php:76
+msgid "Source/API:"
 msgstr ""
 
 #: src/Service/Footer.php:77

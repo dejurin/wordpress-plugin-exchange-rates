@@ -16,8 +16,9 @@ if ( ! is_array( $er_public_case ) ) {
 }
 $er_public_size = isset( $_GET['er_public_size'] ) ? (string) absint( $_GET['er_public_size'] ) : '1280';
 if ( isset( $er_public_case['environments'][ $er_public_size ]['rates'] ) ) {
-	$er_public_case['rates'] = $er_public_case['environments'][ $er_public_size ]['rates'];
-	$er_public_case['previous'] = $er_public_case['rates'];
+	$observation = $er_public_case['environments'][ $er_public_size ];
+	$er_public_case['rates'] = $observation['rates'];
+	$er_public_case['previous'] = isset( $observation['previous'] ) ? $observation['previous'] : $observation['rates'];
 }
 add_filter( 'pre_http_request', function () { return new WP_Error( 'fixture_offline', 'The public composition fixture does not fetch rates.' ); }, 0 );
 add_filter( 'pre_option_blog_public', '__return_zero' );

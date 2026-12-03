@@ -127,7 +127,9 @@ def run_wordpress(data, args):
         file, *arguments = step
         if not (ROOT / file).is_file() or not file.startswith("tests/"):
             raise ValueError("Invalid WordPress suite")
-        command = compose + ["run", "--rm", "cli", "eval-file", "/opt/" + file, *arguments]
+        # The interval suite installs its clock before loading the plugin.
+        options = ["--skip-plugins=exchange-rates"] if file == "tests/refresh-interval-wordpress.php" else []
+        command = compose + ["run", "--rm", "cli", *options, "eval-file", "/opt/" + file, *arguments]
         try:
             result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True, timeout=180)
             code, log = result.returncode, result.stdout + result.stderr

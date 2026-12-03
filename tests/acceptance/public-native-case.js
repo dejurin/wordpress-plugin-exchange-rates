@@ -66,14 +66,17 @@ addEventListener('load', async () => {
         const box = modal.getBoundingClientRect();
         result.modal = {x:box.x,y:box.y,width:box.width,height:box.height};
         check(box.left >= 0 && box.top >= 0 && box.right <= innerWidth + 1 && box.bottom <= innerHeight + 1, 'Modal fits viewport');
-        check(modal.querySelector('[data-er-modal-source-name]').textContent === info.dataset.sourceName, 'Modal source belongs to this widget');
+        const combined = info.dataset.sourceUrl === 'https://currencyrate.today/';
+        check(modal.querySelector('[data-er-modal-source-name]').textContent === (combined ? 'CurrencyRate' : info.dataset.sourceName), 'Modal source belongs to this widget');
+        check(modal.querySelectorAll('a[href="https://currencyrate.today/"]').length === 1, 'One link to the API');
         for (const link of modal.querySelectorAll('a[href]')) {
           link.focus();
           check(link.rel.includes('nofollow') && getComputedStyle(link).textDecorationLine === 'none', 'Modal attribution rel and focus style');
         }
         modal.querySelector('h2').focus();
         document.activeElement.dispatchEvent(new KeyboardEvent('keydown', {key:'Tab',shiftKey:true,bubbles:true,cancelable:true}));
-        check(Boolean(document.activeElement.closest('.er-dialog-api')), 'Reverse tab stays in modal');
+        const links = modal.querySelectorAll('a[href]');
+        check(document.activeElement === links[links.length - 1], 'Reverse tab reaches the last link');
         document.activeElement.dispatchEvent(new KeyboardEvent('keydown', {key:'Tab',bubbles:true,cancelable:true}));
         check(document.activeElement === modal.querySelector('.er-dialog-close'), 'Forward tab stays in modal');
         modal.querySelector('.er-dialog-close').click(); await pause(40);
