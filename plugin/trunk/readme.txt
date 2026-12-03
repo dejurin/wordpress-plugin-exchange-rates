@@ -575,7 +575,7 @@ Alternative market rates, such as Argentina's dollar blue, are selected through 
 = 1.5.0 =
 * Leave older versions deactivated after a WordPress ZIP downgrade; manual activation restores the older version's update schedule without changing saved configuration.
 * Add compact attribution footers with consistent spacing for tables, converters and badges. Badge dates retain the theme's text color for readability.
-* Add a shared Data details dialog with separate rate and saved dates, a disclaimer and source attribution. When CurrencyRate also provides the source, one link identifies both the source and API.
+* Add a shared Exchange Rates dialog with separate rate and saved dates, a disclaimer and source attribution. When CurrencyRate also provides the source, one link identifies both the source and API.
 * Footer dates use the visitor's time zone; detailed timestamps remain in UTC.
 * Improved keyboard access, accessible control names, result and error announcements, and badge/trend descriptions.
 * Preserve explicit zero amounts, existing saved settings and shortcode/widget configurations.

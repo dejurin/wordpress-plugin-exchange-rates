@@ -1,6 +1,12 @@
 # Release preparation: 1.5.0
 
-## Working candidate — readme compatibility metadata
+## Working candidate — Exchange Rates dialog
+
+The [dialog receipt](reviews/1.5.0-exchange-rates-dialog.md) identifies the ZIP
+with the localized Exchange Rates heading and the `🔌 WP_Plugin:` disclaimer
+prefix. Base amount alignment remains open for the next table change.
+
+## Previous candidate — readme compatibility metadata
 
 The [package header verification](reviews/1.5.0-package-header.md) identifies
 the December 3 ZIP by SHA-256. It removes the duplicate PHP header field. The

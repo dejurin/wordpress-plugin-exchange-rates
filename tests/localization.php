@@ -57,9 +57,9 @@ foreach ( $required as $message ) {
 	er_catalog_check( isset( $pot->entries[ $message ] ), 'POT includes ' . $message );
 }
 $expected = array(
-	'en_US' => array( 'Increase: %s' => 'Increase: %s', 'Decrease: %s' => 'Decrease: %s', 'Swap currencies' => 'Swap currencies' ),
-	'uk' => array( 'Increase: %s' => 'Зростання: %s', 'Decrease: %s' => 'Зниження: %s', 'Formatting' => 'Форматування', 'Swap currencies' => 'Поміняти валюти місцями' ),
-	'bg_BG' => array( 'Increase: %s' => 'Повишение: %s', 'Decrease: %s' => 'Понижение: %s', 'Force Data Update' => 'Принудително обновяване на данните', 'Swap currencies' => 'Размяна на валутите' ),
+	'en_US' => array( 'Exchange Rates' => 'Exchange Rates', 'Increase: %s' => 'Increase: %s', 'Decrease: %s' => 'Decrease: %s', 'Swap currencies' => 'Swap currencies' ),
+	'uk' => array( 'Exchange Rates' => 'Курси валют', 'Increase: %s' => 'Зростання: %s', 'Decrease: %s' => 'Зниження: %s', 'Formatting' => 'Форматування', 'Swap currencies' => 'Поміняти валюти місцями' ),
+	'bg_BG' => array( 'Exchange Rates' => 'Валутни курсове', 'Increase: %s' => 'Повишение: %s', 'Decrease: %s' => 'Понижение: %s', 'Force Data Update' => 'Принудително обновяване на данните', 'Swap currencies' => 'Размяна на валутите' ),
 );
 foreach ( $expected as $locale => $samples ) {
 	$path = $root . '/languages/exchange-rates-' . $locale;

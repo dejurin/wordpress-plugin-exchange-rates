@@ -340,7 +340,7 @@
     {
       "id": "ER-candidate-footer-modal",
       "recorded_scope": "1.5.0 acceptance",
-      "contract": "Preserve source identity and link attributes across 86 sources. Use the approved 0.4rem caption gap, compact badge targets and readable dates. Show one upper Source/API link for a shared CurrencyRate destination and restore the separate source and API credit on source changes. Preserve full source/date tooltips and UTC instants, localized timezone boundaries, the reference disclaimer, one identity search marker, keyboard/live announcements and hidden modal failure.",
+      "contract": "Preserve source identity and link attributes across 86 sources. Use the approved 0.4rem caption gap, compact badge targets and readable dates. Show one upper Source/API link for a shared CurrencyRate destination and restore the separate source and API credit on source changes. Preserve full source/date tooltips and UTC instants, localized timezone boundaries, the localized Exchange Rates dialog title, one 🔌 WP_Plugin: prefix on the translated reference disclaimer, keyboard/live announcements and hidden modal failure.",
       "tests": [
         "tests/footer.php",
         "tests/browser/footer-modal.spec.js",

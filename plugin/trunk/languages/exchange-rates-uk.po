@@ -26,6 +26,7 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: Install.php
+#: src/Service/Footer.php:74
 msgid "Exchange Rates"
 msgstr "Курси валют"
 
@@ -2112,10 +2113,6 @@ msgstr "Джерело відображених курсів"
 #: src/Service/Footer.php:53
 msgid "Exchange rate information"
 msgstr "Інформація про курс валют"
-
-#: src/Service/Footer.php:74
-msgid "Data details"
-msgstr "Відомості про дані"
 
 #: src/Service/Footer.php:74
 msgid "Close information"

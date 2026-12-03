@@ -3,7 +3,7 @@ const { execFileSync } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const disclaimer = 'Exchange rates are provided for reference only and may be delayed. Displayed rates may differ from those available for actual transactions. Confirm the final rate and applicable fees with your bank, exchange service or payment provider before making a transaction.';
+const disclaimer = '🔌 WP_Plugin: Exchange rates are provided for reference only and may be delayed. Displayed rates may differ from those available for actual transactions. Confirm the final rate and applicable fees with your bank, exchange service or payment provider before making a transaction.';
 const footerScript = fs.readFileSync(path.resolve(__dirname, '../../plugin/trunk/assets/js/public/footer.js'), 'utf8');
 
 async function checkCompactCaption(opener) {
@@ -93,23 +93,16 @@ for (const width of [320, 390, 1064]) {
         })).toBe(true);
       }
       await expect(dialog.locator('.er-dialog-disclaimer p')).toHaveText(disclaimer);
-      await expect(dialog.locator('.er-dialog-disclaimer')).not.toContainText('[WP_ExchangeRates]');
-      await expect(dialog.locator('.er-dialog-head .er-dialog-heading .er-dialog-search-marker')).toHaveText('[WP_ExchangeRates]');
-      await expect(dialog.locator('h2')).toHaveText('Data details');
-      await expect(dialog.locator('footer')).not.toContainText('[WP_ExchangeRates]');
-      expect((await dialog.textContent()).split('[WP_ExchangeRates]')).toHaveLength(2);
-      await expect(dialog).not.toContainText('[ExchangeRatesWP]');
-      await expect(dialog.locator('a').filter({ hasText: '[WP_ExchangeRates]' })).toHaveCount(0);
-      expect(await dialog.locator('.er-dialog-heading').evaluate(heading => {
-        const title = heading.querySelector('h2');
-        const marker = heading.querySelector('.er-dialog-search-marker');
-        const titleBounds = title.getBoundingClientRect();
-        const markerBounds = marker.getBoundingClientRect();
-        const bounds = heading.getBoundingClientRect();
-        return Boolean(title.compareDocumentPosition(marker) & Node.DOCUMENT_POSITION_FOLLOWING) &&
-          markerBounds.top >= titleBounds.bottom - 1 && markerBounds.height > 0 &&
-          markerBounds.left >= bounds.left - 1 && markerBounds.right <= bounds.right + 1 &&
-          markerBounds.bottom <= bounds.bottom + 1 && heading.scrollWidth <= heading.clientWidth + 1;
+      await expect(dialog.locator('h2')).toHaveText('Exchange Rates');
+      await expect(dialog).toHaveAccessibleName('Exchange Rates');
+      await expect(dialog.locator('.er-dialog-head p, .er-dialog-plugin-id, .er-dialog-search-marker')).toHaveCount(0);
+      await expect(dialog).not.toContainText(/\[WP_ExchangeRates\]|\[PluginID: WP_exchange-rates\]|\[ExchangeRatesWP\]/);
+      expect((await dialog.textContent()).split('🔌 WP_Plugin: ')).toHaveLength(2);
+      expect(await dialog.locator('.er-dialog-head').evaluate(head => {
+        const title = head.querySelector('h2').getBoundingClientRect();
+        const close = head.querySelector('button').getBoundingClientRect();
+        return (title.right <= close.left + 1 || close.right <= title.left + 1) &&
+          head.scrollWidth <= head.clientWidth + 1;
       })).toBe(true);
       expect(await dialog.locator('.er-dialog-plugin-identity').evaluate(identity => {
         const bounds = identity.getBoundingClientRect();
