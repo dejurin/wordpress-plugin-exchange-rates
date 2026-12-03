@@ -1,5 +1,11 @@
 # Release preparation: 1.5.0
 
+## Working candidate — readme compatibility metadata
+
+The [package header verification](reviews/1.5.0-package-header.md) identifies
+the December 3 ZIP by SHA-256. It removes the duplicate PHP header field. The
+base amount alignment in tables with trends is under maintainer review.
+
 ## Current merged candidate: package frozen, publication deferred
 
 The [current release handoff](releases/1.5.0-handoff.md) is the publication

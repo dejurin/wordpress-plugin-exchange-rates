@@ -18,7 +18,6 @@ Text Domain: exchange-rates
 Domain Path: /languages
 Requires at least: 5.6
 Requires PHP: 5.6
-Tested up to: 7.1
 License: GPLv2 or later
 */
 
