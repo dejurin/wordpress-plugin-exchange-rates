@@ -99,10 +99,14 @@ for (const width of [320, 390, 1064]) {
       await expect(dialog).not.toContainText(/\[WP_ExchangeRates\]|\[PluginID: WP_exchange-rates\]|\[ExchangeRatesWP\]/);
       expect((await dialog.textContent()).split('🔌 WP_Plugin: ')).toHaveLength(2);
       expect(await dialog.locator('.er-dialog-head').evaluate(head => {
-        const title = head.querySelector('h2').getBoundingClientRect();
+        const heading = head.querySelector('h2');
+        const title = heading.getBoundingClientRect();
         const close = head.querySelector('button').getBoundingClientRect();
+        const bounds = head.closest('dialog').getBoundingClientRect();
         return (title.right <= close.left + 1 || close.right <= title.left + 1) &&
-          head.scrollWidth <= head.clientWidth + 1;
+          heading.scrollWidth <= heading.clientWidth + 1 &&
+          [title, close].every(rect => rect.left >= bounds.left && rect.right <= bounds.right &&
+            rect.top >= bounds.top && rect.bottom <= bounds.bottom);
       })).toBe(true);
       expect(await dialog.locator('.er-dialog-plugin-identity').evaluate(identity => {
         const bounds = identity.getBoundingClientRect();
