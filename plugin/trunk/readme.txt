@@ -579,6 +579,7 @@ Alternative market rates, such as Argentina's dollar blue, are selected through 
 * Footer dates use the visitor's time zone; detailed timestamps remain in UTC.
 * Improved keyboard access, accessible control names, result and error announcements, and badge/trend descriptions.
 * Preserve explicit zero amounts, existing saved settings and shortcode/widget configurations.
+* Keep editable and fixed base amounts at their normal right padding in tables with trend arrows.
 * Fit historical columns into narrow tables; keep oversized values accessible through visible, keyboard-operable horizontal scrolling.
 * Keep valid table amounts usable when a currency has no previous rate, including JPY; unavailable history remains marked with a dash.
 * Remove the unused jQuery UI Autocomplete dependency.

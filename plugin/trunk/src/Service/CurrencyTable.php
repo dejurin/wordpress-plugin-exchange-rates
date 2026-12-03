@@ -240,7 +240,7 @@ class CurrencyTable
 
             $output_data[2] = [
                 'data' => sprintf($amount_template, $last_currency->get_amount()),
-                'class' => 'text-right active exchange-rates-table-price',
+                'class' => 'text-right active',
             ];
 
             // Complete only the visible history columns; the label mode does not change the grid.

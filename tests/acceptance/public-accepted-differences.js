@@ -8,6 +8,7 @@
   function priceCell(index, before, after) {
     const old = before[index], next = after[index];
     if (!old || !next || !['TH', 'TD'].includes(old.tag) || old.tag !== next.tag ||
+        hasClass(old, 'active') || hasClass(next, 'active') ||
         !hasClass(old, 'text-right') || !hasClass(next, 'text-right') || !hasClass(next, 'exchange-rates-table-price')) return false;
     const table = next.tableIndex, parent = next.parentIndex;
     return Number.isInteger(table) && table >= 0 && table === old.tableIndex &&
@@ -28,13 +29,6 @@
     if (surface !== 'table') return null;
     if (change.property === 'padding-right' && priceCell(index, before, after) &&
         change.before === old.computed['padding-right'] && change.after === next.computed['padding-right']) return 'numeric-axis';
-    const parent = next.parentIndex;
-    if (change.property === 'width' && old.tag === 'INPUT' && Number.isInteger(parent) && parent === old.parentIndex &&
-        priceCell(parent, before, after) && after[parent].tag === 'TD' &&
-        hasClass(before[parent], 'active') && hasClass(after[parent], 'active') &&
-        next.tableIndex === after[parent].tableIndex && old.tableIndex === before[parent].tableIndex &&
-        close(change.before, old.box?.width) && close(change.after, next.box?.width) &&
-        close(change.before - change.after, 18)) return 'numeric-axis';
     return null;
   }
 

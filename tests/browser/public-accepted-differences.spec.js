@@ -12,10 +12,11 @@ function tableFixture(padding = 6.4) {
     { tag: 'TR', class: '', parentIndex: -1, tableIndex: 0 },
     { tag: 'TD', class: 'active text-right', parentIndex: 3, tableIndex: 0, computed: { 'padding-right': `${padding}px` } },
     { tag: 'INPUT', class: '', parentIndex: 4, tableIndex: 0, box: { width: 76.172 } },
+    { tag: 'TD', class: 'text-right', parentIndex: 1, tableIndex: 0, computed: { 'padding-right': `${padding}px` } },
   ];
   const after = structuredClone(before);
   after[0].class = 'exchange-rates-table-trends';
-  for (const index of [2, 4]) {
+  for (const index of [2, 4, 6]) {
     after[index].class += ' exchange-rates-table-price';
     after[index].computed['padding-right'] = `${padding + 18}px`;
   }
@@ -24,6 +25,7 @@ function tableFixture(padding = 6.4) {
     { index: 2, property: 'padding-right', before: `${padding}px`, after: `${padding + 18}px` },
     { index: 4, property: 'padding-right', before: `${padding}px`, after: `${padding + 18}px` },
     { index: 5, property: 'width', before: 76.172, after: 58.172 },
+    { index: 6, property: 'padding-right', before: `${padding}px`, after: `${padding + 18}px` },
   ];
   return { before, after, changes };
 }
@@ -33,9 +35,9 @@ test('accepted numeric geometry remains DESIGN REVIEW evidence without rewriting
     const { before, after, changes } = tableFixture(padding);
     const original = JSON.stringify({ before, after, changes });
     const result = accepted.partition(changes, before, after, 'table');
-    expect(result.numericAxis).toEqual(changes);
-    expect(result.review).toEqual(changes);
-    expect(result.unexpected).toEqual([]);
+    expect(result.numericAxis).toEqual([changes[0], changes[3]]);
+    expect(result.review).toEqual([changes[0], changes[3]]);
+    expect(result.unexpected).toEqual([changes[1], changes[2]]);
     expect(JSON.stringify({ before, after, changes })).toBe(original);
     expect(result.review[0]).toBe(changes[0]);
   }
@@ -72,28 +74,18 @@ test('rejects other cells, properties, surfaces, missing markers and missing nod
   expect(accepted.classify({ property: 'node-count', before: 6, after: 5 }, before, after.slice(1), 'table')).toBeNull();
 });
 
-test('base input allowance requires its actual active Price cell and matching table', () => {
+test('rejects the arrow reservation on base amounts and any change to the input width', () => {
   const { before, after, changes } = tableFixture();
-  for (const mutation of [
-    nodes => { nodes[5].parentIndex = 2; },
-    nodes => { nodes[5].parentIndex = 3; },
-    nodes => { nodes[5].parentIndex = -1; },
-    nodes => { nodes[4].class = 'text-right exchange-rates-table-price'; },
-    nodes => { nodes[4].computed['padding-right'] = '6.4px'; },
-    nodes => { nodes[5].tableIndex = -1; },
-    nodes => { nodes[5].tag = 'SELECT'; },
-  ]) {
-    const changed = structuredClone(after); mutation(changed);
-    expect(accepted.classify(changes[2], before, changed, 'table')).toBeNull();
-  }
+  expect(accepted.classify(changes[1], before, after, 'table')).toBeNull();
+  expect(accepted.classify(changes[2], before, after, 'table')).toBeNull();
 });
 
 test('unrelated geometry remains unexpected beside accepted padding', () => {
   const { before, after, changes } = tableFixture();
   const extra = { index: 4, property: 'width', before: 88, after: 110 };
   const result = accepted.partition([...changes, extra], before, after, 'table');
-  expect(result.review).toEqual(changes);
-  expect(result.unexpected).toEqual([extra]);
+  expect(result.review).toEqual([changes[0], changes[3]]);
+  expect(result.unexpected).toEqual([changes[1], changes[2], extra]);
 });
 
 test('accepted converter border changes remain narrow and separate', () => {

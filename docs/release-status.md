@@ -1,6 +1,14 @@
 # Release preparation: 1.5.0
 
-## Working candidate — Exchange Rates dialog
+## Working candidate — base amount padding
+
+The 1.5.0 ZIP with SHA-256
+`e49bb772fe59546934ae3ebea9852d09211c557e8352230c7ca5f99ed27d50d7`
+uses ordinary right padding for editable and fixed base amounts. Quotes and
+the Price heading retain the trend indicator space. Only the table renderer
+and changelog differ from the previous ZIP. Publication is on hold.
+
+## Previous candidate — Exchange Rates dialog
 
 The [dialog receipt](reviews/1.5.0-exchange-rates-dialog.md) identifies the ZIP
 with the localized Exchange Rates heading and the `🔌 WP_Plugin:` disclaimer

@@ -283,7 +283,7 @@
     {
       "id": "ER-numeric-axis",
       "recorded_scope": "1.5.0",
-      "contract": "Current-price text, the Price heading and static/editable base amounts share a right edge regardless of trend visibility, missing history, input state or document direction.",
+      "contract": "Current-price text and the Price heading share a right edge. Fixed and editable base amounts use the ordinary right padding, including with mixed trends, missing history, invalid input and RTL.",
       "tests": [
         "tests/browser/numeric-axis.spec.js",
         "tests/browser/public-accepted-differences.spec.js"
