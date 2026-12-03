@@ -6,6 +6,12 @@ const path = require('node:path');
 const disclaimer = '🔌 WP_Plugin: Exchange rates are provided for reference only and may be delayed. Displayed rates may differ from those available for actual transactions. Confirm the final rate and applicable fees with your bank, exchange service or payment provider before making a transaction.';
 const footerScript = fs.readFileSync(path.resolve(__dirname, '../../plugin/trunk/assets/js/public/footer.js'), 'utf8');
 
+function textWithEmoji(node) {
+  const clone = node.cloneNode(true);
+  for (const emoji of clone.querySelectorAll('img.emoji[alt]')) emoji.replaceWith(emoji.alt);
+  return clone.textContent;
+}
+
 async function checkCompactCaption(opener) {
   const caption = await opener.evaluate(button => {
     const time = button.querySelector('time');
@@ -92,12 +98,12 @@ for (const width of [320, 390, 1064]) {
             (label.right <= value.left + 1 || label.bottom <= value.top + 1);
         })).toBe(true);
       }
-      await expect(dialog.locator('.er-dialog-disclaimer p')).toHaveText(disclaimer);
+      expect(await dialog.locator('.er-dialog-disclaimer p').evaluate(textWithEmoji)).toBe(disclaimer);
       await expect(dialog.locator('h2')).toHaveText('Exchange Rates');
       await expect(dialog).toHaveAccessibleName('Exchange Rates');
       await expect(dialog.locator('.er-dialog-head p, .er-dialog-plugin-id, .er-dialog-search-marker')).toHaveCount(0);
       await expect(dialog).not.toContainText(/\[WP_ExchangeRates\]|\[PluginID: WP_exchange-rates\]|\[ExchangeRatesWP\]/);
-      expect((await dialog.textContent()).split('🔌 WP_Plugin: ')).toHaveLength(2);
+      expect((await dialog.evaluate(textWithEmoji)).split('🔌 WP_Plugin: ')).toHaveLength(2);
       expect(await dialog.locator('.er-dialog-head').evaluate(head => {
         const heading = head.querySelector('h2');
         const title = heading.getBoundingClientRect();
