@@ -2,6 +2,9 @@
 /** Observational probe: no production fixes, disposable test site only. */
 if ('1' !== getenv('EXCHANGE_RATES_TEST_MODE') || 'local' !== wp_get_environment_type()) { throw new RuntimeException('Isolated test only.'); }
 require_once ABSPATH . 'wp-admin/includes/plugin.php';
+if ( ! function_exists( 'er_source_settings' ) ) {
+	require __DIR__ . '/source-identity-fixture.php';
+}
 function er_probe_child($mode) {
  $r = WP_CLI::runcommand('eval-file ' . escapeshellarg(__FILE__) . ' ' . escapeshellarg($mode), array('return'=>'all','exit_error'=>false,'launch'=>true));
  if (0 !== $r->return_code || '' !== trim($r->stderr)) { throw new RuntimeException($r->stdout.$r->stderr); }

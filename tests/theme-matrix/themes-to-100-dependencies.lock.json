@@ -1,0 +1,37 @@
+[
+  {
+    "slug": "bakery-and-pastry",
+    "version": "1.5",
+    "sha256": "7fcbd53a750975934f58e64cb17b1d280a910748b9011ce85434b06398f95b36",
+    "url": "https://downloads.wordpress.org/theme/bakery-and-pastry.1.5.zip",
+    "parent": null
+  },
+  {
+    "slug": "covernews",
+    "version": "7.7.0",
+    "sha256": "0c96261454f78c7b83065673a09c5a4b9512bab69feef390a921896519f839df",
+    "url": "https://downloads.wordpress.org/theme/covernews.7.7.0.zip",
+    "parent": null
+  },
+  {
+    "slug": "newsmunch",
+    "version": "1.1.31",
+    "sha256": "e1848e9ce29cc8a1555c75d6bd5cc76947243d45cc345a9e53a822c55ef76cc1",
+    "url": "https://downloads.wordpress.org/theme/newsmunch.1.1.31.zip",
+    "parent": null
+  },
+  {
+    "slug": "ona",
+    "version": "1.29",
+    "sha256": "1b02cbc5bbf1565da638e5abb0f9397117b0828a2debe1ddcfd9f5ed7be5dccd",
+    "url": "https://downloads.wordpress.org/theme/ona.1.29.zip",
+    "parent": null
+  },
+  {
+    "slug": "reviewnews",
+    "version": "2.2.1",
+    "sha256": "d5e02451f276ed02ea7e6981a6476d5f364b33dccf0248b7107a94907b5dc98e",
+    "url": "https://downloads.wordpress.org/theme/reviewnews.2.2.1.zip",
+    "parent": null
+  }
+]

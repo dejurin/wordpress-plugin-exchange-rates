@@ -139,7 +139,8 @@ function er_race_overlap( $old, $next, $old_provider, $new_provider, $operation 
 	er_race_seed( $old );
 	if ( $empty ) { delete_option( 'exchange-rates_rates' ); }
 	$case = array( 'operation' => $operation, 'provider' => $old_provider, 'hold' => true );
-	$command = escapeshellarg( PHP_BINARY ) . ' ' . escapeshellarg( $_SERVER['argv'][0] ) . ' ' . er_race_command( $case );
+	$root_flag = function_exists( 'posix_geteuid' ) && 0 === posix_geteuid() ? ' --allow-root ' : ' ';
+	$command = escapeshellarg( PHP_BINARY ) . ' ' . escapeshellarg( $_SERVER['argv'][0] ) . $root_flag . er_race_command( $case );
 	$pipes = array();
 	$process = proc_open( $command, array( 0 => array( 'pipe', 'r' ), 1 => array( 'pipe', 'w' ), 2 => array( 'pipe', 'w' ) ), $pipes );
 	if ( ! is_resource( $process ) ) {

@@ -1,0 +1,35 @@
+services:
+  db:
+    image: mariadb:11.4.8@sha256:bc474f00629f0123c10f9e1bca193a45d18af15a274cf0656acda64f1086c3b6
+    environment:
+      MARIADB_DATABASE: wordpress
+      MARIADB_USER: wordpress
+      MARIADB_PASSWORD: ${ER_RELEASE_PASSWORD:?Use a disposable password}
+      MARIADB_RANDOM_ROOT_PASSWORD: "yes"
+    volumes:
+      - db:/var/lib/mysql
+    healthcheck:
+      test: [CMD, healthcheck.sh, --connect, --innodb_initialized]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+  cli:
+    image: ${ER_RELEASE_IMAGE:?Choose a pinned or validated local test image}
+    entrypoint: ["wp", "--allow-root", "--path=/var/www/html"]
+    working_dir: /var/www/html
+    environment:
+      ER_RELEASE_PASSWORD: ${ER_RELEASE_PASSWORD}
+      EXCHANGE_RATES_TEST_MODE: "1"
+      WP_ENVIRONMENT_TYPE: local
+    volumes:
+      - ${ER_RELEASE_CORE:?Choose the disposable WordPress tree}:/var/www/html
+      - ${ER_RELEASE_ZIPS:?Choose the verified archives directory}:/packages:ro
+      - ../:/opt/tests:ro
+volumes:
+  db:
+networks:
+  default:
+    internal: true
+    ipam:
+      config:
+        - subnet: ${ER_RELEASE_SUBNET:?Choose an unused private subnet}

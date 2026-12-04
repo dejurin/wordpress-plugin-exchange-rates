@@ -166,32 +166,40 @@ class UpdateDataSources
 			return RefreshLifecycle::matches( $generation ) && $settings_snapshot === self::option_snapshot( Settings::$option_name )
 				&& $serialized === self::option_snapshot( $option );
 		}
-		$guard = null === $settings_snapshot ? 'selected.option_value IS NULL' : 'BINARY selected.option_value = BINARY %s';
-		$lifecycle_guard = null === $generation ? 'lifecycle.option_value IS NULL' : 'BINARY lifecycle.option_value = BINARY %s';
-		$lifecycle_join = $wpdb->prepare( " LEFT JOIN {$wpdb->options} AS lifecycle ON lifecycle.option_name = %s ", RefreshLifecycle::OPTION );
+		// Keep both guards inside the atomic write. A missing row and an empty
+		// stored value are distinct; the CASE branches preserve that distinction.
+		$settings_missing  = null === $settings_snapshot ? 1 : 0;
+		$lifecycle_missing = null === $generation ? 1 : 0;
 		if ( null === $previous ) {
 			do_action( 'add_option', $option, $value );
-			$sql = "INSERT IGNORE INTO {$wpdb->options} (option_name, option_value, autoload)
-				SELECT %s, %s, 'no' FROM (SELECT 1) AS seed
-				LEFT JOIN {$wpdb->options} AS selected ON selected.option_name = %s
-				{$lifecycle_join} WHERE {$guard} AND {$lifecycle_guard}";
-			$parameters = array( $option, $serialized, Settings::$option_name );
+			$written = $wpdb->query(
+				$wpdb->prepare(
+					"INSERT IGNORE INTO {$wpdb->options} (option_name, option_value, autoload)
+					SELECT %s, %s, 'no' FROM (SELECT 1) AS seed
+					LEFT JOIN {$wpdb->options} AS selected ON selected.option_name = %s
+					LEFT JOIN {$wpdb->options} AS lifecycle ON lifecycle.option_name = %s
+					WHERE (CASE WHEN %d = 1 THEN selected.option_value IS NULL ELSE BINARY selected.option_value = BINARY %s END)
+					AND (CASE WHEN %d = 1 THEN lifecycle.option_value IS NULL ELSE BINARY lifecycle.option_value = BINARY %s END)",
+					$option, $serialized, Settings::$option_name, RefreshLifecycle::OPTION,
+					$settings_missing, (string) $settings_snapshot, $lifecycle_missing, (string) $generation
+				)
+			);
 		} else {
 			do_action( 'update_option', $option, $old_value, $value );
-			$sql = "UPDATE {$wpdb->options} AS target
-				LEFT JOIN {$wpdb->options} AS selected ON selected.option_name = %s
-				{$lifecycle_join}
-				SET target.option_value = %s
-				WHERE target.option_name = %s AND BINARY target.option_value = BINARY %s AND {$guard} AND {$lifecycle_guard}";
-			$parameters = array( Settings::$option_name, $serialized, $option, $previous );
+			$written = $wpdb->query(
+				$wpdb->prepare(
+					"UPDATE {$wpdb->options} AS target
+					LEFT JOIN {$wpdb->options} AS selected ON selected.option_name = %s
+					LEFT JOIN {$wpdb->options} AS lifecycle ON lifecycle.option_name = %s
+					SET target.option_value = %s
+					WHERE target.option_name = %s AND BINARY target.option_value = BINARY %s
+					AND (CASE WHEN %d = 1 THEN selected.option_value IS NULL ELSE BINARY selected.option_value = BINARY %s END)
+					AND (CASE WHEN %d = 1 THEN lifecycle.option_value IS NULL ELSE BINARY lifecycle.option_value = BINARY %s END)",
+					Settings::$option_name, RefreshLifecycle::OPTION, $serialized, $option, $previous,
+					$settings_missing, (string) $settings_snapshot, $lifecycle_missing, (string) $generation
+				)
+			);
 		}
-		if ( null !== $settings_snapshot ) {
-			$parameters[] = $settings_snapshot;
-		}
-		if ( null !== $generation ) {
-			$parameters[] = $generation;
-		}
-		$written = $wpdb->query( $wpdb->prepare( $sql, $parameters ) );
 		if ( 1 !== $written ) {
 			return false;
 		}

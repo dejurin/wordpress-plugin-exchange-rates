@@ -1,0 +1,152 @@
+[
+  {
+    "slug": "twentytwentyfive",
+    "version": "1.5",
+    "sha256": "f333ce53aaa4049639298247d03480a4bd9b56fa8f0fea0440da262d7d595ba4",
+    "url": "https://downloads.wordpress.org/theme/twentytwentyfive.1.5.zip"
+  },
+  {
+    "slug": "hello-elementor",
+    "version": "3.5.2",
+    "sha256": "f3f8b0f8503c46af264bfe5a1079836ee9d8eb18c34ddef47ed7b053e2b1d4c8",
+    "url": "https://downloads.wordpress.org/theme/hello-elementor.3.5.2.zip"
+  },
+  {
+    "slug": "astra",
+    "version": "4.14.3",
+    "sha256": "a879532011370b04be71fba463fbd856ebb8a000cd90f929368a75a72292d67b",
+    "url": "https://downloads.wordpress.org/theme/astra.4.14.3.zip"
+  },
+  {
+    "slug": "twentytwentyfour",
+    "version": "1.6",
+    "sha256": "9128150eff2682bf07ca7fdada2d2ed86a8f0d9210814d5369241e51e7a50baf",
+    "url": "https://downloads.wordpress.org/theme/twentytwentyfour.1.6.zip"
+  },
+  {
+    "slug": "kadence",
+    "version": "1.6.0.2",
+    "sha256": "b7dc3b596168f2c2d1df2fde435d5c5af1eb4991e038626a8c2c61f9ae10250f",
+    "url": "https://downloads.wordpress.org/theme/kadence.1.6.0.2.zip"
+  },
+  {
+    "slug": "twentytwentythree",
+    "version": "1.7",
+    "sha256": "5628bd5f483c2a60ca1010de8945266be3275ac5703ca01a5f8168bdb1ae926e",
+    "url": "https://downloads.wordpress.org/theme/twentytwentythree.1.7.zip"
+  },
+  {
+    "slug": "extendable",
+    "version": "2.2.3",
+    "sha256": "8a2f9d35f6c81aaf2fa7ae5adab57b9560a39a70dd676229a59f8eeb1af97ecb",
+    "url": "https://downloads.wordpress.org/theme/extendable.2.2.3.zip"
+  },
+  {
+    "slug": "oceanwp",
+    "version": "4.2.9",
+    "sha256": "634099501e2b6ca4e4ea56aad8beffe1c2ba4829bd33ca43e675caa808af5ddb",
+    "url": "https://downloads.wordpress.org/theme/oceanwp.4.2.9.zip"
+  },
+  {
+    "slug": "blocksy",
+    "version": "2.1.64",
+    "sha256": "5805e56332269a282da6ccbdef45849eb185ca9c8d5a1926e2a095bcb44e3ec2",
+    "url": "https://downloads.wordpress.org/theme/blocksy.2.1.64.zip"
+  },
+  {
+    "slug": "hello-biz",
+    "version": "1.2.2",
+    "sha256": "647e15baeb6ed1f85222824f71279201c478e25002328db593011435e066ff9b",
+    "url": "https://downloads.wordpress.org/theme/hello-biz.1.2.2.zip"
+  },
+  {
+    "slug": "generatepress",
+    "version": "3.6.1",
+    "sha256": "5c3b4ab2e7c37a665fec001a049edf9977b073cb77f1bfd25c0fc7373b7deec7",
+    "url": "https://downloads.wordpress.org/theme/generatepress.3.6.1.zip"
+  },
+  {
+    "slug": "bluehost-blueprint",
+    "version": "1.0.2",
+    "sha256": "a13271fa882c584058e267aea456de63ab3f404f4d0d6a0ef3136239a8278bf2",
+    "url": "https://downloads.wordpress.org/theme/bluehost-blueprint.1.0.2.zip"
+  },
+  {
+    "slug": "twentytwentyone",
+    "version": "2.9",
+    "sha256": "51d4ac1dcaef18b0e35a1a313bce8115d3aa4ff315bb1143f95c223c38817d8b",
+    "url": "https://downloads.wordpress.org/theme/twentytwentyone.2.9.zip"
+  },
+  {
+    "slug": "twentytwentytwo",
+    "version": "2.2",
+    "sha256": "257f0f0c9102c4903075841fa0068088efb522214b53df48275f8776cb1b9454",
+    "url": "https://downloads.wordpress.org/theme/twentytwentytwo.2.2.zip"
+  },
+  {
+    "slug": "envo-blocks-store",
+    "version": "1.2.0",
+    "sha256": "f610c79b45aa3abd589d090a9266974a0364d63e6c000910216d114969758b15",
+    "url": "https://downloads.wordpress.org/theme/envo-blocks-store.1.2.0.zip"
+  },
+  {
+    "slug": "twentyseventeen",
+    "version": "4.2",
+    "sha256": "04ec1290842a2ca3a335698233a83dfc03f8997dd4c0cf9e5cf63d48d604f192",
+    "url": "https://downloads.wordpress.org/theme/twentyseventeen.4.2.zip"
+  },
+  {
+    "slug": "neve",
+    "version": "4.2.20",
+    "sha256": "cfa70d9ccc673ab03114e72d27757394612c930b347e2daad48061be0169de74",
+    "url": "https://downloads.wordpress.org/theme/neve.4.2.20.zip"
+  },
+  {
+    "slug": "twentytwenty",
+    "version": "3.3",
+    "sha256": "350812730ab66862150a744884b4aaeeaa0512a121e97d7e7b14c14b518de5bb",
+    "url": "https://downloads.wordpress.org/theme/twentytwenty.3.3.zip"
+  },
+  {
+    "slug": "envo-royal",
+    "version": "1.0.15",
+    "sha256": "27f187d63a41fdd1f949f365eed2fb327cfd487525ddea95c1e7062b0ebb0058",
+    "url": "https://downloads.wordpress.org/theme/envo-royal.1.0.15.zip"
+  },
+  {
+    "slug": "royal-elementor-kit",
+    "version": "1.0.151",
+    "sha256": "65444af828f94a81e30136bf1f1f84e1121b3ee61386c16f59885aecd207233e",
+    "url": "https://downloads.wordpress.org/theme/royal-elementor-kit.1.0.151.zip"
+  },
+  {
+    "slug": "popularfx",
+    "version": "1.2.7",
+    "sha256": "6cae21707d1387b6a9ac3c997d3d412b28dbc7c9d0800cf3a8b9db21a350dfe6",
+    "url": "https://downloads.wordpress.org/theme/popularfx.1.2.7.zip"
+  },
+  {
+    "slug": "envo-one",
+    "version": "1.0.5",
+    "sha256": "7e3b353c31a307a6e45555556aa467930b7599249301a1be1f43f635428fd13c",
+    "url": "https://downloads.wordpress.org/theme/envo-one.1.0.5.zip"
+  },
+  {
+    "slug": "twentynineteen",
+    "version": "3.4",
+    "sha256": "45e450086edf8a091a79068848d8a55b8f0ac8d4d8ca9695ae8460eeaf1ccf80",
+    "url": "https://downloads.wordpress.org/theme/twentynineteen.3.4.zip"
+  },
+  {
+    "slug": "inspiro",
+    "version": "2.3.6",
+    "sha256": "60fb7d852e6dd86cbc0120c5d75b022726c363620f8814febc81aed347b13886",
+    "url": "https://downloads.wordpress.org/theme/inspiro.2.3.6.zip"
+  },
+  {
+    "slug": "signify",
+    "version": "2.5.1",
+    "sha256": "86935c4eafb2bc3c59c9dd7e3a87e66a5490a4124b5f3d1e73624959da1c105f",
+    "url": "https://downloads.wordpress.org/theme/signify.2.5.1.zip"
+  }
+]

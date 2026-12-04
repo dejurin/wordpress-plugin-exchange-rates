@@ -7,6 +7,9 @@ if ( ! defined( 'WP_CLI' ) || ! WP_CLI || '1' !== getenv( 'EXCHANGE_RATES_TEST_M
 	throw new RuntimeException( 'Cancellation tests require the disposable local site.' );
 }
 require_once ABSPATH . 'wp-admin/includes/plugin.php';
+if ( ! function_exists( 'er_source_settings' ) ) {
+	require __DIR__ . '/source-identity-fixture.php';
+}
 function cancellation_child( $case ) {
 	$result = WP_CLI::runcommand( 'eval-file ' . escapeshellarg( __FILE__ ) . ' child ' . escapeshellarg( base64_encode( wp_json_encode( $case ) ) ), array( 'return' => 'all', 'exit_error' => false, 'launch' => true ) );
 	$data = json_decode( $result->stdout, true );

@@ -1,0 +1,16 @@
+[
+  {
+    "slug": "newscrunch",
+    "version": "1.8.6.8",
+    "sha256": "71aef5fb12ec63fd7febb337744457383d2726996fed626d6d14451f1f6e331e",
+    "url": "https://downloads.wordpress.org/theme/newscrunch.1.8.6.8.zip",
+    "parent": null
+  },
+  {
+    "slug": "prespa",
+    "version": "1.7.9",
+    "sha256": "063e2f56cbf7cf490c6d08dc8e207debf2d6a698eab4ee26cf4f5304dfb50910",
+    "url": "https://downloads.wordpress.org/theme/prespa.1.7.9.zip",
+    "parent": null
+  }
+]
