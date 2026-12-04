@@ -217,6 +217,7 @@
 /* Readable labels for current markup; retain the legacy helpers for cached HTML. */
 .cr-exchange-rates .widget-exchange-rates-currency-table table.exchange-rates-table-full {
 	width: 100%;
+	table-layout: auto;
 }
 
 .cr-exchange-rates .widget-exchange-rates-currency-table table.exchange-rates-table-full th:first-child {
