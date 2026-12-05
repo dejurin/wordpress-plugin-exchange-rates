@@ -5,7 +5,7 @@ Donate link: https://currencyrate.today/
 Requires at least: 5.6
 Requires PHP: 5.6
 Tested up to: 7.1
-Stable tag: 1.4.3
+Stable tag: 1.4.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -562,6 +562,9 @@ Alternative market rates, such as Argentina's dollar blue, are selected through 
 
 == Changelog ==
 
+= 1.4.4 =
+* Keep wide exchange-rate tables from expanding the page on narrow screens. Scroll horizontally within the table without changing the column layout.
+
 = 1.4.3 =
 * Prevent full-width exchange-rate table columns from collapsing in themes that use fixed table layout.
 
@@ -694,6 +697,9 @@ Alternative market rates, such as Argentina's dollar blue, are selected through 
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.4.4 =
+Keeps wide exchange-rate tables within the page on narrow screens. No settings or data migration is needed.
 
 = 1.4.3 =
 Fixes collapsed exchange-rate table columns with some themes. No settings or data migration is needed.

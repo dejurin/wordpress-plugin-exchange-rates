@@ -484,3 +484,11 @@
 	text-align: left;
 	justify-content: flex-start;
 }
+
+/* Keep page sizing and horizontal scrolling on the table wrapper. */
+.cr-exchange-rates .widget-exchange-rates-currency-table.table-responsive:has(> table.exchange-rates-table-full) {
+  contain: inline-size;
+}
+.cr-exchange-rates .widget-exchange-rates-currency-table.table-responsive > table.exchange-rates-table-full {
+  display: table;
+}
