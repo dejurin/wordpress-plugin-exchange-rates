@@ -4,7 +4,7 @@ Tags: currency converter, currency conversion, currency exchange, exchange rates
 Donate link: https://currencyrate.today/
 Requires at least: 5.6
 Requires PHP: 5.6
-Tested up to: 7.1
+Tested up to: 7.2
 Stable tag: 1.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -165,6 +165,12 @@ Deactivating Exchange Rates preserves its settings, widget configurations, and s
 Deleting the plugin through the WordPress Plugins screen removes its settings, widget configurations, saved rates, and cached source directory. Posts, pages, and embedded shortcodes are not modified; the plugin must be active for its shortcodes and widgets to work.
 
 To update, reinstall, or roll back while preserving your configuration, replace the plugin files without deleting the plugin through WordPress first. Back up your database before uninstalling.
+
+= What happens when I install an older version? =
+
+Replacing an active 1.5.0 with an older ZIP through the WordPress installer leaves the plugin deactivated and removes its default background-update jobs. Click Activate after replacement so the older version creates its own update schedule. Your settings, saved rates, widgets, and shortcode content are preserved; displays require the plugin to be active.
+
+For file replacement outside the WordPress installer, deactivate the current version before replacing its files, then activate the older version.
 
 = Can I use shortcodes in posts and pages? =
 
@@ -567,15 +573,27 @@ Alternative market rates, such as Argentina's dollar blue, are selected through 
 == Changelog ==
 
 = 1.5.0 =
-* New compact attribution footers for exchange-rate tables, converters and badges, with consistent source abbreviations.
-* New shared Data details dialog with source links, separate rate and saved dates, disclaimer and plugin/API attribution.
+* Verified on WordPress 7.2 Release Candidate 5.
+* Preserve the 1.4.x full-table layout and mobile scrolling fixes; wide tables scroll inside their own container.
+* Preserve guarded rate updates when the source, settings or activation state changes.
+* Leave older versions deactivated after a WordPress ZIP downgrade; manual activation restores the older version's update schedule without changing saved configuration.
+* Add compact attribution footers with consistent spacing for tables, converters and badges. Badge dates retain the theme's text color for readability.
+* Add a shared Exchange Rates dialog with separate rate and saved dates, a disclaimer and source attribution. When CurrencyRate also provides the source, one link identifies both the source and API.
 * Footer dates use the visitor's time zone; detailed timestamps remain in UTC.
+* Escape the information dialog links at output without changing their appearance or destinations.
 * Improved keyboard access, accessible control names, result and error announcements, and badge/trend descriptions.
 * Preserve explicit zero amounts, existing saved settings and shortcode/widget configurations.
+* Keep editable and fixed base amounts at their normal right padding in tables with trend arrows.
 * Fit historical columns into narrow tables; keep oversized values accessible through visible, keyboard-operable horizontal scrolling.
 * Keep valid table amounts usable when a currency has no previous rate, including JPY; unavailable history remains marked with a dash.
 * Remove the unused jQuery UI Autocomplete dependency.
 * Bundle the existing emoji flag artwork locally, removing external image requests without changing the icons or their dimensions.
+
+= 1.4.4 =
+* Keep wide exchange-rate tables from expanding the page on narrow screens. Scroll horizontally within the table without changing the column layout.
+
+= 1.4.3 =
+* Prevent full-width exchange-rate table columns from collapsing in themes that use fixed table layout.
 
 = 1.4.2 =
 * Show an unavailable result for malformed or unrepresentable converter and table amounts, and recover normally after valid input.
@@ -709,6 +727,12 @@ Alternative market rates, such as Argentina's dollar blue, are selected through 
 
 = 1.5.0 =
 Updates widget footers and adds a shared rate-information dialog. Existing widget settings and shortcodes are preserved.
+
+= 1.4.4 =
+Keeps wide exchange-rate tables within the page on narrow screens. No settings or data migration is needed.
+
+= 1.4.3 =
+Fixes collapsed exchange-rate table columns with some themes. No settings or data migration is needed.
 
 = 1.4.2 =
 Fixes amount validation and number formatting, table and input alignment, narrow-layout wrapping, converter select spacing, and the default converter title. Existing settings, rates, shortcodes, and widgets are preserved; no data migration is required.

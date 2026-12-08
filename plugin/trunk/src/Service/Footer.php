@@ -64,21 +64,30 @@ class Footer {
 		return $html . '</div>';
 	}
 
+	/** Render the fixed external-link marker without assembling markup dynamically. */
+	private static function render_external_mark() {
+		?><span class="er-dialog-external" aria-hidden="true">↗</span><?php
+	}
+
+	/** Render a dialog attribution link, escaping the URL and its label at output. */
+	private static function render_dialog_link( $url, $label ) {
+		?><a class="" href="<?php echo esc_url( $url ); ?>" target="_blank" rel="noreferrer noopener nofollow"><span class="er-dialog-link-label"><?php echo esc_html( $label ); ?></span><?php self::render_external_mark(); ?><span class="er-a11y-sr-only"> <?php esc_html_e( '(opens in a new tab)', 'exchange-rates' ); ?></span></a><?php
+	}
+
 	/** One document-level native dialog; closed even when CSS or JavaScript fails. */
 	public static function render_dialog() {
 		if ( ! self::$needed || self::$rendered ) { return; }
 		self::$rendered = true;
-		$external = '<span class="er-dialog-external" aria-hidden="true">↗</span>';
 		?>
 		<dialog hidden style="display:none!important" id="exchange-rates-information" aria-modal="true" aria-labelledby="exchange-rates-information-title">
-			<div class="er-dialog-head"><div class="er-dialog-heading"><h2 id="exchange-rates-information-title" tabindex="-1" data-er-initial-focus><?php esc_html_e( 'Data details', 'exchange-rates' ); ?></h2><p class="er-dialog-search-marker">[WP_ExchangeRates]</p></div><button class="er-dialog-close" type="button" aria-label="<?php esc_attr_e( 'Close information', 'exchange-rates' ); ?>"><span class="dashicons dashicons-no-alt" aria-hidden="true"></span></button></div>
+			<div class="er-dialog-head"><h2 id="exchange-rates-information-title" tabindex="-1" data-er-initial-focus><?php esc_html_e( 'Exchange Rates', 'exchange-rates' ); ?></h2><button class="er-dialog-close" type="button" aria-label="<?php esc_attr_e( 'Close information', 'exchange-rates' ); ?>"><span class="dashicons dashicons-no-alt" aria-hidden="true"></span></button></div>
 			<dl class="er-dialog-details">
-				<div><dt><?php esc_html_e( 'Source', 'exchange-rates' ); ?></dt><dd><a data-er-modal-source target="_blank" rel="noreferrer noopener nofollow"><span data-er-modal-source-name class="er-dialog-link-label"></span><?php echo $external; ?><span class="er-a11y-sr-only"> <?php esc_html_e( '(opens in a new tab)', 'exchange-rates' ); ?></span></a></dd></div>
+				<div><dt data-er-source-api-label="<?php esc_attr_e( 'Source/API:', 'exchange-rates' ); ?>"><?php esc_html_e( 'Source', 'exchange-rates' ); ?></dt><dd><a data-er-modal-source target="_blank" rel="noreferrer noopener nofollow"><span data-er-modal-source-name class="er-dialog-link-label"></span><?php self::render_external_mark(); ?><span class="er-a11y-sr-only"> <?php esc_html_e( '(opens in a new tab)', 'exchange-rates' ); ?></span></a></dd></div>
 				<div><dt title="<?php esc_attr_e( 'When the data service saved this entry; the rates may be unchanged', 'exchange-rates' ); ?>"><?php esc_html_e( 'Check:', 'exchange-rates' ); ?></dt><dd><time data-er-modal-recorded><?php esc_html_e( 'Not available', 'exchange-rates' ); ?></time></dd></div>
 				<div><dt title="<?php esc_attr_e( 'Date of the source data', 'exchange-rates' ); ?>"><?php esc_html_e( 'Latest change:', 'exchange-rates' ); ?></dt><dd><time data-er-modal-date><?php esc_html_e( 'Not available', 'exchange-rates' ); ?></time></dd></div>
 			</dl>
-				<section class="er-dialog-disclaimer" aria-labelledby="exchange-rates-disclaimer-title"><h3 id="exchange-rates-disclaimer-title"><?php esc_html_e( 'Disclaimer', 'exchange-rates' ); ?></h3><p><?php esc_html_e( 'Exchange rates are provided for reference only and may be delayed. Displayed rates may differ from those available for actual transactions. Confirm the final rate and applicable fees with your bank, exchange service or payment provider before making a transaction.', 'exchange-rates' ); ?></p></section>
-				<footer class="er-dialog-plugin"><span class="er-dialog-plugin-identity"><span aria-hidden="true">⚡</span><?php echo self::link( 'https://wordpress.org/plugins/exchange-rates/', '<span class="er-dialog-link-label">Exchange Rates</span>' . $external, true ); ?><span class="er-dialog-version"><span aria-hidden="true">·</span> <?php echo esc_html( Plugin::VERSION ); ?> <span aria-hidden="true">🚀</span></span></span><span class="er-dialog-api"><span class="er-dialog-api-label">API:</span><?php echo self::link( 'https://currencyrate.today/', '<span class="er-dialog-link-label">CurrencyRate</span>' . $external, true ); ?></span></footer>
+				<section class="er-dialog-disclaimer" aria-labelledby="exchange-rates-disclaimer-title"><h3 id="exchange-rates-disclaimer-title"><?php esc_html_e( 'Disclaimer', 'exchange-rates' ); ?></h3><p>🔌 WP_Plugin: <?php esc_html_e( 'Exchange rates are provided for reference only and may be delayed. Displayed rates may differ from those available for actual transactions. Confirm the final rate and applicable fees with your bank, exchange service or payment provider before making a transaction.', 'exchange-rates' ); ?></p></section>
+				<footer class="er-dialog-plugin"><span class="er-dialog-plugin-identity"><span aria-hidden="true">⚡</span><?php self::render_dialog_link( 'https://wordpress.org/plugins/exchange-rates/', 'Exchange Rates' ); ?><span class="er-dialog-version"><span aria-hidden="true">·</span> <?php echo esc_html( Plugin::VERSION ); ?> <span aria-hidden="true">🚀</span></span></span><span class="er-dialog-api"><span class="er-dialog-api-label">API:</span><?php self::render_dialog_link( 'https://currencyrate.today/', 'CurrencyRate' ); ?></span></footer>
 		</dialog>
 		<?php
 	}

@@ -10,6 +10,8 @@ if (!defined('ABSPATH')) {
 
 class Request
 {
+    const MAX_RESPONSE_BYTES = 262144;
+
     private $api_url;
 
     public function __construct($api_url)
@@ -19,7 +21,14 @@ class Request
 
     public function data()
     {
-        $response = wp_remote_get($this->api_url, ['timeout' => 15]);
+		// Read one extra byte so a truncated, otherwise valid JSON body is rejected.
+		$response = wp_remote_get(
+			$this->api_url,
+			array(
+				'timeout'             => 15,
+				'limit_response_size' => self::MAX_RESPONSE_BYTES + 1,
+			)
+		);
 
         if (is_wp_error($response)) {
             return [
@@ -39,6 +48,13 @@ class Request
         }
 
         $body = wp_remote_retrieve_body($response);
+		if ( strlen( $body ) > self::MAX_RESPONSE_BYTES ) {
+			return array(
+				'status' => false,
+				'data'   => null,
+				'error'  => 'API response exceeds the 262144-byte limit.',
+			);
+		}
         if ('' === $body) {
             return [
                 'status' => false,

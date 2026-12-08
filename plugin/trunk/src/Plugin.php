@@ -44,6 +44,7 @@ class Plugin
         add_action( Cron\UpdateRates::$retry_action_name, array( '\\Dejurin\\ExchangeRates\\Cron\\UpdateRates', 'run_retry' ) );
         Cron\UpdateRates::register_task();
         Cron\UpdateRates::queue_if_due();
+        Deactivation::register_rollback( $this->plugin_path );
 
         /*
          * Add Badge shortcode.
