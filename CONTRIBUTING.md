@@ -88,7 +88,7 @@ Use [WordPress internationalization guidance](https://developer.wordpress.org/pl
 ### One local development checkout
 
 Use only the canonical Exchange Rates checkout at
-`/Users/yy/dev/wp-plugin-exchange-rates`. Keep releases and feature work as
+`/Users/yy/dev/wordpress-plugin-exchange-rates`. Keep releases and feature work as
 branches in that repository; switch branches in place. Do not create or
 register duplicate Git clones or linked worktrees for new tasks unless the
 maintainer explicitly authorizes an exception. Preserve uncommitted and
