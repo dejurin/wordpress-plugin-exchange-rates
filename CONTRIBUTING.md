@@ -85,6 +85,24 @@ Use [WordPress internationalization guidance](https://developer.wordpress.org/pl
 
 ## Operations and release boundary
 
+### One local development checkout
+
+Use only the canonical Exchange Rates checkout at
+`/Users/yy/dev/wp-plugin-exchange-rates`. Keep releases and feature work as
+branches in that repository; switch branches in place. Do not create or
+register duplicate Git clones or linked worktrees for new tasks unless the
+maintainer explicitly authorizes an exception. Preserve uncommitted and
+untracked work before switching, and confirm which version is active in
+GitHub Desktop.
+
+Keep investigation scripts, screenshots and package fixtures under the
+canonical checkout, outside `plugin/trunk/`, in a locally ignored directory.
+A disposable test installation or a frozen demo runtime may contain packaged
+files, but must not be a separate development repository or be registered in
+GitHub Desktop. An inventory is not permission to delete remote branches or
+modify a live WordPress installation.
+
+
 WordPress.org SVN is strictly read-only in this workflow. Reads, exports and comparisons are allowed; commits, imports, tag creation, deletion and other remote writes are not. Publication requires a separate explicit authorization and a reviewed artifact; a GitHub merge or CI success is not that authorization. Do not add SVN credentials or automatic publishing to CI.
 
 Keep local credentials in the ignored `wordpress/.env`; never print them. Preserve ordinary development volumes and unrelated containers. Destructive cleanup or data migration requires a clearly stated target, impact and recovery path within the authorized task. CI may remove only its own disposable environment.
