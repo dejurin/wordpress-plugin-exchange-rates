@@ -598,3 +598,88 @@ The commands above describe the recorded run; use a **new site and evidence path
 The browser runner uses saved options and content, with synthetic outbound HTTP only. It stores reports inside the dedicated site's `wp-content/localwp-acceptance`; `collect` copies them into ignored evidence. Capture screenshots through the browser, then use `scripts/localwp-report.py --evidence PATH --output LOCAL_REPORT_DIRECTORY` with a Python runtime containing Pillow to assemble the comparison. Keep environment versions and real-keyboard observations with that evidence. See the [phase 3 receipt](reviews/1.5.0-phase3-localwp.md) for the exact tested artifact and remaining release gates.
 
 For the [WordPress 7.2 Beta 2 matrix](reviews/1.5.0-phase3-wp72-beta2.md), create a separate LocalWP site and update its core from the official pinned ZIP **before** running `prepare` (which blocks outbound HTTP). Use `localwp cli SITE_ID -- core update /absolute/path/wordpress-7.2-beta2.zip --version=7.2-beta2 --force`, then `core update-db` and `core version`. Only target the newly created disposable site. Store the original archive under `core/` and a `core.json` object with `version`, `sha256`, `source` and `announcement`. The report generator verifies all archive core files outside `wp-content` against the installed site. Run the same plugin update/rollback/browser sequence in a new evidence directory; do not replace the stable-site evidence or change release metadata based on a beta result.
+
+### Badge attribution in narrow containers
+
+The Badge footer wraps between the service links and source/date groups when
+both groups do not fit on one line. Neither group splits internally. A 160 px
+column reproduces the reported overflow; wider badges retain their single
+line. Table and converter captions, shortcode markup, stored settings and
+keyboard behavior are unchanged. Reverting the footer CSS restores the
+previous layout; there is no migration.
+
+Run `tests/browser/badge-footer-wrap.spec.js` for the focused 160/240/332 px
+LTR and RTL geometry checks using the actual shipped styles.
+
+### Single-rate tables in fixed-height headers
+
+Only an overflowing, full-width table with one code-only rate, no heading row,
+no history and no editable controls attempts this layout. It first puts the
+price beside the code, then below it if needed. Both paths preserve the full
+amount, flag and trend. An amount that still does not fit retains its native
+scrollbar and the keyboard-accessible region, without a height-changing
+instruction paragraph. History, multi-row and already fitting layouts are
+unchanged. This is a CSS/JavaScript change; no saved data migration is needed.
+
+Run `tests/browser/table-compact-header.spec.js` with the guarded browser layout
+fixture for both renderers in LTR/RTL, including resize and an oversized value,
+and `table-fit.spec.js` for the unchanged history behavior.
+
+### Footer styles with WP Rocket Remove Unused CSS
+
+When an Exchange Rates footer renders, the WP Rocket external stylesheet
+exclusion filter preserves the existing footer and Dashicons links. The footer
+stylesheet contains the screen-reader-only rules and dialog layout; losing it
+can expose assistive strings or an unstyled date control. The exception does
+not change optimizer settings, enqueue another stylesheet, or apply on pages
+where the plugin does not render a footer. See the
+[WP Rocket Used CSS troubleshooting guide](https://docs.wp-rocket.me/article/1718-troubleshoot-remove-unused-css-issues).
+The isolated `tests/wp-rocket-footer-wordpress.php` test verifies the hook scope
+and idempotency with synthetic rates. A fresh cloud-generated Used CSS cache is
+a separate validation step; localhost cannot generate it.
+
+### Badge shortcode generator default currency
+
+The settings page still prefers EUR when it is available and is not the base.
+Otherwise it preselects the first listed currency other than the base. With
+only the base currency there is no automatic quote selection; with no rates
+the generator stays hidden. Users can still change the generated shortcode's
+currency selection manually. The patch only affects initial settings-page HTML:
+saved shortcodes, source settings, and rate calculations do not change.
+Reverting the selection in `Page.php` restores the previous default.
+
+Run `wp eval-file tests/badge-generator-wordpress.php` with the test file
+mounted in an isolated WordPress installation in test mode. It uses
+request-scoped synthetic options and does not overwrite stored rates.
+
+### Converter heading and Swap icon in themed cards
+
+A generic theme heading rule can render the converter's semantic heading at
+section-title size or in an unreadable color. The converter's own heading rule
+is scoped to the converter and inherits its text color, including after a theme
+toggle. The heading remains an h2. The decorative Swap SVG has an explicit
+viewBox and retains its 24 px box inside the flex button. Neither change alters
+conversion, focus order, the button name, or saved settings.
+
+Run `tests/browser/converter-theme-style.spec.js` for scoped heading colors,
+light/dark toggling, and clipping and interaction checks in narrow LTR and RTL
+cards. Reverting the three scoped frontend asset changes restores prior
+behavior without data changes.
+
+### Very narrow badges and AMP fallback
+
+In a Badge measuring at most 90 px, a supported information dialog lets the
+footer keep only its existing information button. The dialogue keeps the
+source, dates, and provider/API links, and gains the existing base-currency
+link for that compact opener. Wider badges keep both attribution groups.
+Reduced amount padding gives short rates more room; unusually long amounts
+can still wrap rather than being clipped. The compact mode is not activated
+without a working native dialog.
+
+On requests detected by the WordPress AMP plugin, only the Badge emits a
+static date and real attribution links instead of an inert dialog button.
+Accessible names are properties of the visible elements, not spans that
+become visible when AMP removes a CSS rule. No asset count or enqueue changes
+are part of this patch. Run the isolated `tests/amp-badge-wordpress.php` and
+`tests/browser/compact-header-badge.spec.js` regressions. Reverting these
+rendering changes restores the earlier front end without touching stored data.

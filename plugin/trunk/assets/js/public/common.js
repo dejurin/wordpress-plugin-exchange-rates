@@ -224,7 +224,53 @@ jQuery(document).ready(function() {
     jQuery('.widget-exchange-rates-currency-table.table-responsive').each(function() {
         var wrapper = this;
         var history = wrapper.classList.contains('exchange-rates-table-history');
-        var note = jQuery('<p>').attr({ 'class': 'exchange-rates-table-scroll-note', hidden: true })
+        var table = wrapper.querySelector('table');
+        var body = table && table.tBodies.length === 1 ? table.tBodies[0] : null;
+        // A single rate can live in a fixed-height header. Keep the native
+        // scrollbar and accessible scroll region without adding a text row.
+        var compactRate = !history && body && body.rows.length === 1;
+        var row = compactRate ? body.rows[0] : null;
+        var code = row && row.querySelector('th[scope="row"] .text-truncate');
+        var canFitSingleRate = code && /^[A-Z]{3}$/.test(code.textContent.trim()) &&
+            row.cells.length === 2 && row.cells[0].tagName === 'TH' &&
+            row.cells[1].classList.contains('exchange-rates-table-price') &&
+            table.classList.contains('exchange-rates-table-full') &&
+            (!table.tHead || !table.tHead.rows.length) &&
+            !table.querySelector('input, select, textarea, button, .exchange-rates-region-text');
+        // Block cells in the stacked layout need explicit table semantics
+        // in some accessibility trees. Leave any pre-existing roles alone.
+        var addedRoles = [];
+        function updateStackedRoles(stacked) {
+            if (stacked && !addedRoles.length) {
+                [[table, 'table'], [body, 'rowgroup'], [row, 'row'],
+                    [row.cells[0], 'rowheader'], [row.cells[1], 'cell']].forEach(function(entry) {
+                    if (!entry[0].hasAttribute('role')) {
+                        entry[0].setAttribute('role', entry[1]);
+                        addedRoles.push(entry);
+                    }
+                });
+            } else if (!stacked) {
+                addedRoles.forEach(function(entry) {
+                    if (entry[0].getAttribute('role') === entry[1]) { entry[0].removeAttribute('role'); }
+                });
+                addedRoles = [];
+            }
+        }
+        function fitSingleRate() {
+            var fit = 'exchange-rates-single-rate-fit';
+            var stack = 'exchange-rates-single-rate-stack';
+            wrapper.classList.remove(fit, stack);
+            if (wrapper.clientWidth && wrapper.scrollWidth > wrapper.clientWidth + 1) {
+                wrapper.classList.add(fit);
+                if (wrapper.scrollWidth > wrapper.clientWidth + 1) {
+                    wrapper.classList.add(stack);
+                    // Keep the full amount reachable if even two rows do not fit.
+                    if (wrapper.scrollWidth > wrapper.clientWidth + 1) { wrapper.classList.remove(fit, stack); }
+                }
+            }
+            updateStackedRoles(wrapper.classList.contains(stack));
+        }
+        var note = compactRate ? null : jQuery('<p>').attr({ 'class': 'exchange-rates-table-scroll-note', hidden: true })
             .text(message('tableScrollHint', 'Scroll horizontally to see all columns.')).insertAfter(wrapper);
         function fitTable() {
             if (history) {
@@ -235,13 +281,28 @@ jQuery(document).ready(function() {
                 wrapper.classList.toggle('exchange-rates-table-compact', needsFit && wrapper.clientWidth < 320);
                 wrapper.classList.toggle('exchange-rates-table-short', wrapper.scrollWidth > wrapper.clientWidth + 1);
             }
+            if (canFitSingleRate) { fitSingleRate(); }
             var overflow = wrapper.scrollWidth > wrapper.clientWidth + 1;
-            note.prop('hidden', !overflow);
+            if (note) { note.prop('hidden', !overflow); }
             if (overflow) {
                 jQuery(wrapper).attr({ tabindex: '0', role: 'region', 'aria-label': message('tableScrollRegion', 'Exchange rates, horizontally scrollable') });
             } else {
                 jQuery(wrapper).removeAttr('tabindex role aria-label');
             }
+        }
+        if (compactRate) {
+            wrapper.addEventListener('keydown', function(event) {
+                if (event.target !== wrapper || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
+                    (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')) { return; }
+                var overflow = wrapper.scrollWidth - wrapper.clientWidth;
+                if (overflow <= 1) { return; }
+                var rtl = getComputedStyle(wrapper).direction === 'rtl';
+                var step = Math.min(wrapper.clientWidth, 48) * (event.key === 'ArrowLeft' ? -1 : 1);
+                var position = Math.max(rtl ? -overflow : 0, Math.min(rtl ? 0 : overflow, wrapper.scrollLeft + step));
+                if (Math.abs(position - wrapper.scrollLeft) < 1) { return; }
+                event.preventDefault();
+                wrapper.scrollLeft = position;
+            });
         }
         fitTable();
         if (window.ResizeObserver) { new ResizeObserver(fitTable).observe(wrapper); }
@@ -268,7 +329,7 @@ jQuery(document).ready(function() {
 			'class': 'swap',
 			'type': 'button',
 			'aria-label': el.attr( 'data-label-swap' )
-		} ).html('<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">' +
+		} ).html('<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">' +
             '<path d="M8 13V5.825L5.425 8.4L4 7L9 2L14 7L12.575 8.4L10 5.825V13ZM15 22 10 17 11.425 15.6 14 18.175V11H16V18.175L18.575 15.6L20 17Z"/>' +
             '</svg>').appendTo(div);
 

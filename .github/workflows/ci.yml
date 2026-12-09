@@ -52,6 +52,8 @@ jobs:
       - run: php -l tests/http-fixture.php && php -l tests/table-isolation-wordpress.php
       - run: php -l tests/source-identity-wordpress.php && php -l tests/source-identity-fixture.php
       - run: php -l tests/browser-admin.php
+      - run: php -l tests/badge-generator-wordpress.php
+      - run: php -l tests/amp-badge-wordpress.php
       - run: php -l tests/manual-update-wordpress.php && php -l tests/manual-update-clock.php
       - run: php -l tests/update-state-wordpress.php
       - run: php -l tests/refresh-interval-wordpress.php
@@ -105,6 +107,8 @@ jobs:
       - run: docker compose --env-file wordpress/.env up -d --wait --wait-timeout 180
       - run: docker compose --env-file wordpress/.env run --rm --entrypoint sh cli /opt/dev/init.sh
       - run: docker compose --env-file wordpress/.env run --rm cli eval-file /opt/tests/smoke.php
+      - run: docker compose --env-file wordpress/.env run --rm cli eval-file /opt/tests/badge-generator-wordpress.php
+      - run: docker compose --env-file wordpress/.env run --rm cli eval-file /opt/tests/amp-badge-wordpress.php
       - run: docker compose --env-file wordpress/.env run --rm cli eval-file /opt/tests/percentage-wordpress.php
       - run: docker compose --env-file wordpress/.env run --rm cli eval-file /opt/tests/version-wordpress.php
       - run: docker compose --env-file wordpress/.env run --rm cli eval-file /opt/tests/converter-controls-wordpress.php

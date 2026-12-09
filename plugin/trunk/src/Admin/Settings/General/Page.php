@@ -115,6 +115,21 @@ class Page
 			<hr>
 			<div class="row">
 				<?php if ($has_current_rates) { ?>
+				<?php
+				$badge_default_currency = '';
+				foreach ( $currency_list as $code ) {
+					if ( $base_currency === $code || ! isset( $get_currencies[ $code ] ) ) {
+						continue;
+					}
+					if ( 'EUR' === $code ) {
+						$badge_default_currency = $code;
+						break;
+					}
+					if ( '' === $badge_default_currency ) {
+						$badge_default_currency = $code;
+					}
+				}
+				?>
 				<div class="p-0 col">
 				<h2><?php esc_html_e('Badge shortcode generator ', 'exchange-rates'); ?></h2>
 					<form data-shortcode-generator="<?php echo esc_attr(Plugin::PLUGIN_SLUG); ?>_badge">
@@ -172,7 +187,7 @@ class Page
             														printf(
                                                 '<option value="%s"%s>%s</option>',
                                                 esc_attr($value),
-                                                selected('EUR', $value, false),
+                                                selected($badge_default_currency, $value, false),
                                                 esc_html($value.' - '.$get_currencies[$value]['name'])
                                             );
         								} ?>

@@ -32,6 +32,32 @@
     const apiCredit = dialog.querySelector('.er-dialog-api');
     const apiFooter = apiCredit && apiCredit.parentElement;
     const apiLink = apiCredit && apiCredit.querySelector('a[href]');
+    let compactLink = null;
+    const badges = Array.from(document.querySelectorAll('.shortcode-exchange-rates-badge')).filter(badge => badge.querySelector('.er-badge-data-button[data-er-info]'));
+    const updateBadge = (badge, width) => {
+        const compact = width > 0 && width <= 90;
+        if (compact === badge.classList.contains('er-badge-compact')) { return; }
+        if (compact) {
+            const amount = badge.querySelector('.badge-leaders > span:nth-child(2)');
+            if (amount) {
+                const colors = getComputedStyle(amount);
+                badge.style.setProperty('--er-badge-compact-fg', colors.color);
+                badge.style.setProperty('--er-badge-compact-bg', colors.backgroundColor);
+            }
+        }
+        badge.classList.toggle('er-badge-compact', compact);
+    };
+    badges.forEach(badge => updateBadge(badge, badge.clientWidth));
+    if (typeof window.ResizeObserver === 'function' && badges.length) {
+        const observer = new ResizeObserver(entries => {
+            window.requestAnimationFrame(() => {
+                for (const { target } of entries) { updateBadge(target, target.clientWidth); }
+            });
+        });
+        badges.forEach(badge => observer.observe(badge));
+    } else if (badges.length) {
+        window.addEventListener('resize', () => badges.forEach(badge => updateBadge(badge, badge.clientWidth)));
+    }
     const formatter = new Intl.DateTimeFormat('en-GB', {
         day: '2-digit', month: 'short', year: 'numeric',
         hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'UTC'
@@ -87,6 +113,13 @@
                 } else if (!apiCredit.parentNode) {
                     apiFooter.appendChild(apiCredit);
                 }
+            }
+            if (compactLink) { compactLink.remove(); compactLink = null; }
+            const compactBadge = button.closest('.er-badge-compact');
+            const pairLink = compactBadge && compactBadge.querySelector('.er-badge-links > a[href]');
+            if (pairLink && apiFooter) {
+                compactLink = pairLink.cloneNode(true);
+                apiFooter.appendChild(compactLink);
             }
             setTimestamp(date, value);
             setTimestamp(recorded, button.dataset.recordedAt);

@@ -54,6 +54,9 @@ add_action( 'template_redirect', function () {
 			$cases[ 'grid-' . $mask ] = array( 'code' => (bool) ( $mask & 8 ), 'table_headers_show' => (bool) ( $mask & 16 ), 'table_headers_code_show' => (bool) ( $mask & 1 ), 'table_headers_previous_close_show' => (bool) ( $mask & 2 ), 'table_headers_changes_show' => (bool) ( $mask & 4 ), 'amount_active' => true, 'flag_type' => 'none' );
 		}
 	}
+	if ( isset( $_GET['compact-header'] ) ) {
+		$cases = array( 'header' => array( 'currency_list' => 'BRL', 'code' => true, 'base_show' => false, 'border' => false, 'flag_type' => 'rectangular', 'flag_size' => 20, 'table_headers_show' => false, 'symbol' => true, 'decimals' => 4 ) );
+	}
 	if ( isset( $_GET['fit'] ) ) {
 		$cases = array( 'fit' => array( 'currency_list' => 'EUR,GBP,JPY', 'code' => true, 'flag_type' => 'none', 'amount_active' => true, 'table_headers_previous_close_show' => true, 'table_headers_changes_show' => true ) );
 		if ( isset( $_GET['custom'] ) ) {
@@ -65,6 +68,9 @@ add_action( 'template_redirect', function () {
 	echo '<!doctype html><html lang="en" dir="' . ( is_rtl() ? 'rtl' : 'ltr' ) . '"><head><meta name="viewport" content="width=device-width,initial-scale=1">';
 	wp_head();
 	echo '<style>body{margin:16px;font:15px/1.5 Arial,sans-serif}section{max-width:640px;margin-bottom:24px}</style></head><body><h1>Table layout regression fixtures</h1>';
+	if ( isset( $_GET['compact-header'] ) ) {
+		echo '<style>section{inline-size:200px}section[id$=-header]{font-size:20px;block-size:118px;position:relative;margin-block-end:0}section[id$=-header] h2{display:none}section[id$=-header] td{min-inline-size:96px}section[id$=-header] .after-header{position:absolute;inset-block-start:100%;block-size:8px;inline-size:100%;background:#353535}@media(max-width:500px){section[id$=-header]{inline-size:125px;block-size:133px}}</style>';
+	}
 	$number = 9000;
 	foreach ( $cases as $name => $case ) {
 		$attributes = array_merge( $common, $case );
@@ -82,6 +88,9 @@ add_action( 'template_redirect', function () {
 				$widget = new \Dejurin\ExchangeRates\Widgets\Table();
 				$widget->_set( $number++ );
 				$widget->widget( array( 'before_widget' => '<div>', 'after_widget' => '</div>' ), $attributes );
+			}
+			if ( isset( $_GET['compact-header'] ) ) {
+				echo '<div class="after-header" aria-hidden="true"></div>';
 			}
 			echo '</section>';
 		}

@@ -5,7 +5,7 @@ Donate link: https://currencyrate.today/
 Requires at least: 5.6
 Requires PHP: 5.6
 Tested up to: 7.2
-Stable tag: 1.5.0
+Stable tag: 1.5.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -572,6 +572,16 @@ Alternative market rates, such as Argentina's dollar blue, are selected through 
 
 == Changelog ==
 
+= 1.5.1 =
+* Wrap badge attribution inside narrow columns without changing wider badge layouts.
+* Fit an overflowing single-rate table by moving the amount next to or below the currency code. Keep keyboard scrolling for values that still do not fit.
+* Preserve the footer and icon styles on pages where WP Rocket Remove Unused CSS would otherwise strip them.
+* Select an available quote currency in the Badge shortcode generator when EUR is unavailable or is already the base.
+* Keep the converter heading readable under theme styles and prevent the Swap icon from clipping in narrow layouts.
+* Keep ultra-narrow Badge values readable and move full attribution into the information dialog.
+* Render Badge source links, date, and accessible names without JavaScript on AMP pages.
+* No changes to stored settings, rates, widgets, or shortcode attributes.
+
 = 1.5.0 =
 * Verified on WordPress 7.2 Release Candidate 5.
 * Preserve the 1.4.x full-table layout and mobile scrolling fixes; wide tables scroll inside their own container.
@@ -724,6 +734,9 @@ Alternative market rates, such as Argentina's dollar blue, are selected through 
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.5.1 =
+Fixes narrow table and badge layouts and footer styling with WP Rocket. No settings or data migration is needed.
 
 = 1.5.0 =
 Updates widget footers and adds a shared rate-information dialog. Existing widget settings and shortcodes are preserved.

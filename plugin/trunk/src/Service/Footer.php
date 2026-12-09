@@ -28,11 +28,51 @@ class Footer {
 		return '<a class="' . esc_attr( $class ) . '" href="' . esc_url( $url ) . '" target="_blank" rel="noreferrer noopener' . ( $modal ? ' nofollow' : '' ) . '">' . $label . '<span class="er-a11y-sr-only"> ' . esc_html__( '(opens in a new tab)', 'exchange-rates' ) . '</span></a>';
 	}
 
+	public static function is_amp_request() {
+		if ( function_exists( 'amp_is_request' ) ) { return amp_is_request(); }
+		return function_exists( 'is_amp_endpoint' ) && is_amp_endpoint();
+	}
+
+	private static function static_link( $url, $label ) {
+		return '<a href="' . esc_url( $url ) . '" target="_blank" rel="noreferrer noopener" aria-label="' . esc_attr( $label . ' ' . __( '(opens in a new tab)', 'exchange-rates' ) ) . '">' . esc_html( $label ) . '</a>';
+	}
+
+	/** AMP needs real links and a date even when scripts or optimized CSS are absent. */
+	private static function amp_badge_caption( $parameters, $time, $source_id ) {
+		$base = isset( $parameters['base_currency'] ) ? strtoupper( $parameters['base_currency'] ) : 'USD';
+		$date = self::timestamp( isset( $time['local_time'] ) ? $time['local_time'] : null );
+		$sources = Sources::get_list();
+		$html = '<footer class="er-badge-static-caption" aria-label="' . esc_attr__( 'Exchange rate information', 'exchange-rates' ) . '" style="display:inline-flex;align-items:center;flex-wrap:wrap;gap:2px 4px;margin:0;padding:0;font-size:11px;line-height:1.3">';
+		$html .= self::static_link( 'https://currencyrate.today/', 'CurrencyRate' );
+		$html .= self::static_link( 'https://currencyconvert.online/' . strtolower( $base ), $base );
+		if ( 'currencyrate' !== $source_id && isset( $sources[ $source_id ] ) && ! empty( $sources[ $source_id ]['source_url'] ) ) {
+			$html .= self::static_link( $sources[ $source_id ]['source_url'], $sources[ $source_id ]['compact'] );
+		}
+		if ( $date ) {
+			$html .= '<time datetime="' . esc_attr( $date->format( 'Y-m-d\TH:i:s\Z' ) ) . '" style="white-space:nowrap">' . esc_html( $date->format( 'd M' ) ) . '</time>';
+		}
+		return $html . '</footer>';
+	}
+
+	/** Preserve the footer stylesheet and its icon dependency in WP Rocket Used CSS. */
+	public static function preserve_rocket_styles( $exclusions ) {
+		$exclusions = (array) $exclusions;
+		foreach ( array( 'plugin-exchange-rates-footer-css', 'dashicons-css' ) as $style_id ) {
+			if ( ! in_array( $style_id, $exclusions, true ) ) { $exclusions[] = $style_id; }
+		}
+		return $exclusions;
+	}
+
 	/** Preserve the three legacy attribution destinations and the actual data source. */
 	public static function caption( $parameters, $time, $source_id, $kind ) {
+		if ( 2 === $kind && self::is_amp_request() ) {
+			return self::amp_badge_caption( $parameters, $time, $source_id );
+		}
 		if ( ! self::$needed ) {
 			self::$needed = true;
 			add_action( 'wp_footer', array( __CLASS__, 'render_dialog' ), 5 );
+			// This filter is inert without WP Rocket and only added on a rendered footer.
+			add_filter( 'rocket_rucss_external_exclusions', array( __CLASS__, 'preserve_rocket_styles' ) );
 		}
 		$sources = Sources::get_list();
 		$known = isset( $sources[ $source_id ] );

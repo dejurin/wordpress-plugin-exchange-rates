@@ -15,6 +15,7 @@ use Dejurin\ExchangeRates\Models\Flags;
 use Dejurin\ExchangeRates\Models\Settings;
 use Dejurin\ExchangeRates\Plugin;
 use Dejurin\ExchangeRates\Service\Color;
+use Dejurin\ExchangeRates\Service\Footer;
 use Dejurin\ExchangeRates\Service\RatesData;
 use Dejurin\ExchangeRates\Service\Tools;
 
@@ -203,6 +204,7 @@ class Badge
             return Dev::rates_unavailable();
         }
         $caption = null;
+        $amp = Footer::is_amp_request();
         $currency = null;
         $caption_currency = null;
         $result = '';
@@ -271,9 +273,13 @@ class Badge
                         $to = $parameters['inverse'] ? $parameters['base_currency'] : $code;
                         /* translators: 1: amount, 2: source currency, 3: result, 4: target currency. */
                         $description = sprintf(__('%1$s %2$s equals %3$s %4$s', 'exchange-rates'), $currency->get_amount(), $from, html_entity_decode($currency->get_rate_format(0, true, true), ENT_QUOTES, 'UTF-8'), $to);
-                        $template = str_replace('<div class="badge-leaders">', '<div class="badge-leaders" role="listitem">', $template);
-                        $template = str_replace('<span style=', '<span aria-hidden="true" style=', $template);
-                        $template = str_replace('</div>', '<span class="er-a11y-sr-only">%8$s</span></div>', $template);
+                        if ( $amp ) {
+                            $template = '<div class="badge-leaders" role="listitem" aria-label="%8$s" style="display:inline-flex;flex-wrap:wrap;align-items:center;margin:0;line-height:1.2"><span aria-hidden="true" style="background-color:%1$s;color:%2$s;padding:2px 4px">%3$s'.esc_html( $base_currency ).'%4$s</span><span aria-hidden="true" style="background-color:%1$s;color:%2$s;padding:2px 4px">%5$s%6$s%7$s</span></div>';
+                        } else {
+                            $template = str_replace('<div class="badge-leaders">', '<div class="badge-leaders" role="listitem">', $template);
+                            $template = str_replace('<span style=', '<span aria-hidden="true" style=', $template);
+                            $template = str_replace('</div>', '<span class="er-a11y-sr-only">%8$s</span></div>', $template);
+                        }
                         $result .= sprintf(
                                 $template,
                             esc_attr($parameters['color']),
@@ -283,7 +289,7 @@ class Badge
                                 esc_html($pre),
                                 esc_html($currency->get_rate_format(0, true, true)),
                                 esc_html($after),
-                                esc_html($description)
+                                $amp ? esc_attr( $description ) : esc_html( $description )
                             );
                         $err = false;
                     }
@@ -310,6 +316,9 @@ class Badge
 
         /* translators: %s: ISO currency code. */
         $list_label = sprintf(!empty($parameters['inverse']) ? __('Exchange rates in %s', 'exchange-rates') : __('Exchange rates for %s', 'exchange-rates'), $parameters['base_currency']);
+        if ( $amp ) {
+            return '<div class="cr-exchange-rates shortcode-exchange-rates-badge er-badge-amp" data-exchange-rates-version="'.esc_attr( Plugin::VERSION ).'" style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:2px 6px;vertical-align:middle;max-width:100%"><div role="list" aria-label="'.esc_attr( $list_label ).'" style="display:inline-flex;flex-wrap:wrap;gap:2px;min-width:0">'.$result.'</div>'.$caption.'</div>';
+        }
         $result = '<div role="list" aria-label="'.esc_attr($list_label).'">'.$result.'</div>';
 
         return '<div class="cr-'.Plugin::PLUGIN_SLUG.' shortcode-'.Plugin::PLUGIN_SLUG.'-badge" data-exchange-rates-version="'.esc_attr( Plugin::VERSION ).'">'.$result.$caption.'</div>';

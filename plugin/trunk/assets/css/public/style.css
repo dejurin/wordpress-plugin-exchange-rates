@@ -342,6 +342,67 @@
 	--er-price-cell-padding: 0.25rem;
 }
 
+/* Fit a measured, overflowing single-code rate without changing the other tables. */
+.cr-exchange-rates .exchange-rates-single-rate-fit table.exchange-rates-table-full {
+	width: auto;
+	max-width: 100%;
+}
+
+.cr-exchange-rates .exchange-rates-single-rate-fit table.exchange-rates-table-full th:first-child {
+	width: auto;
+}
+
+.cr-exchange-rates .widget-exchange-rates-currency-table.exchange-rates-single-rate-fit .exchange-rates-table-label {
+	column-gap: 4px;
+}
+
+.cr-exchange-rates .widget-exchange-rates-currency-table.exchange-rates-single-rate-fit .exchange-rates-table-label .d-flex-wrap {
+	min-width: 0;
+}
+
+.cr-exchange-rates .widget-exchange-rates-currency-table.exchange-rates-single-rate-fit table th,
+.cr-exchange-rates .widget-exchange-rates-currency-table.exchange-rates-single-rate-fit table td.exchange-rates-table-price {
+	padding-inline: 3px !important;
+}
+
+.cr-exchange-rates .widget-exchange-rates-currency-table.exchange-rates-single-rate-fit table td.exchange-rates-table-price {
+	text-align: start !important;
+	position: static;
+}
+
+.cr-exchange-rates .widget-exchange-rates-currency-table.exchange-rates-single-rate-fit table.exchange-rates-table-trends .exchange-rates-table-price img.exchange-rates-trend {
+	position: static;
+	display: inline-block;
+	vertical-align: middle;
+	transform: none;
+	margin-inline-start: 4px !important;
+}
+
+.cr-exchange-rates .exchange-rates-single-rate-stack table.exchange-rates-table-full {
+	width: 100%;
+}
+
+.cr-exchange-rates .exchange-rates-single-rate-stack table tr,
+.cr-exchange-rates .exchange-rates-single-rate-stack table :is(th, td) {
+	display: block;
+}
+
+.cr-exchange-rates .exchange-rates-single-rate-stack table.exchange-rates-table-full th:first-child,
+.cr-exchange-rates .exchange-rates-single-rate-stack table td {
+	width: auto;
+	line-height: 1.24;
+}
+
+.cr-exchange-rates .widget-exchange-rates-currency-table.exchange-rates-single-rate-stack table th {
+	padding-block-end: 0 !important;
+	border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.cr-exchange-rates .widget-exchange-rates-currency-table.exchange-rates-single-rate-stack table td {
+	padding-block-start: 0 !important;
+	border-radius: 0 0 var(--radius) var(--radius);
+}
+
 .cr-exchange-rates .exchange-rates-table-scroll-note {
 	font: inherit;
 	font-size: 0.85em;
@@ -523,6 +584,7 @@
 .cr-exchange-rates .widget-exchange-rates-currency-converter button.swap svg {
 	width: 24px;
 	height: 24px;
+	flex: none;
 	fill: var(--lt-color-gray-700);
 }
 

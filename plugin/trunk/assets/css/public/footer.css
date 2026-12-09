@@ -42,7 +42,8 @@
 .er-footer-converter .er-date{gap:3px}
 }
 
-.er-badge-caption{background:transparent;box-shadow:none;display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap;gap:8px;padding:0;border:0;font:inherit;font-size:.75em;line-height:1.5;color:inherit}
+/* Wrap between the link and metadata groups, not inside either group. */
+.er-badge-caption{background:transparent;box-shadow:none;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:0;border:0;font:inherit;font-size:.75em;line-height:1.5;color:inherit}
 .er-badge-links{display:inline-flex;align-items:center;gap:6px;flex-shrink:0;white-space:nowrap}
 .er-badge-links a{color:inherit;font-weight:400;letter-spacing:normal;text-decoration:none;opacity:.8}
 
@@ -63,6 +64,24 @@
 
 @container er-widget (max-width:287px){.er-badge-caption{gap:3px}.er-badge-links{gap:3px}.er-badge-data-meta{gap:3px}.er-badge-data-source,.er-badge-data-time{gap:3px}}
 @media(pointer:coarse){.er-badge-data-button{min-height:32px}}
+
+/* Only fitted header badges move metadata into the existing information dialog. */
+.cr-exchange-rates.er-badge-compact .badge-leaders > span[aria-hidden="true"]:nth-child(2) {
+    padding-inline: 3px;
+}
+.er-badge-compact .er-footer-badge.er-footer-slot { margin-block-start:1px!important; }
+.er-badge-compact .er-badge-caption { justify-content:center; }
+.er-badge-compact .er-badge-links,
+.er-badge-compact .er-badge-data-source,
+.er-badge-compact .er-badge-data-separator,
+.er-badge-compact .er-badge-data-time > :not(.dashicons) { display:none; }
+.er-badge-compact .er-badge-data-meta { margin-inline:0; }
+.cr-exchange-rates.er-badge-compact .er-footer-slot button.er-badge-data-button {
+    justify-content:center;
+    min-inline-size:24px;
+    color:var(--er-badge-compact-fg, inherit)!important;
+    background:var(--er-badge-compact-bg, transparent)!important;
+}
 
 /* Keep theme display rules from revealing a closed dialog. */
 #exchange-rates-information:not([open]),#exchange-rates-information[hidden]{display:none!important}
@@ -168,7 +187,7 @@ dialog#exchange-rates-information :is(a,button):focus-visible {
 .cr-exchange-rates .widget-exchange-rates-currency-converter :is(input,select,button.swap) {
     border:1px solid #858b93!important;
 }
-.cr-exchange-rates .er-a11y-widget-title {
+.cr-exchange-rates .widget-exchange-rates-currency-converter .er-a11y-widget-title {
     margin:0;padding:0 0 .8rem;display:block;color:inherit;
     font-family:inherit;font-size:large;font-weight:bold;line-height:inherit;
 }
