@@ -32,7 +32,10 @@ for (const direction of ['ltr', 'rtl']) {
           const overflow = await wrapper.evaluate(el => el.scrollWidth - el.clientWidth);
           if (overflow > 1) {
             await expect(wrapper).toHaveAttribute('tabindex', '0');
-            await expect(section.locator('.exchange-rates-table-scroll-note')).toBeVisible();
+            const note = section.locator('.exchange-rates-table-scroll-note');
+            await expect(note).not.toHaveAttribute('hidden', '');
+            await expect(note).toHaveCSS('height', '0px');
+            await expect(note).toHaveCSS('opacity', '0');
             const key = direction === 'rtl' ? 'ArrowLeft' : 'ArrowRight';
             const inputKeepsArrowKey = await wrapper.locator('input').evaluate((input, arrow) =>
               input.dispatchEvent(new KeyboardEvent('keydown', { key: arrow, bubbles: true, cancelable: true })), key);

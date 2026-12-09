@@ -411,17 +411,13 @@
 }
 
 .cr-exchange-rates .exchange-rates-table-scroll-note {
-	/* Keep the scroll instruction available to assistive technology. */
-	position: absolute;
-	width: 1px;
-	height: 1px;
-	padding: 0;
-	margin: -1px;
-	border: 0;
+	/* Preserve intrinsic width in shrink-to-fit themes and keep the text accessible. */
+	font: inherit;
+	font-size: 0.85em;
+	margin: 0;
+	height: 0;
+	opacity: 0;
 	overflow: hidden;
-	clip: rect(0, 0, 0, 0);
-	clip-path: inset(50%);
-	white-space: nowrap;
 }
 
 .cr-exchange-rates .exchange-rates-table-scroll-note[hidden] {
