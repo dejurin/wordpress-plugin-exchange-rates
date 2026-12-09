@@ -13,7 +13,13 @@ for (const direction of ['ltr', 'rtl']) {
       await wrapper.locator('input').fill('123456789012345');
       await expect(wrapper).toHaveAttribute('tabindex', '0');
       await expect(wrapper).toHaveAttribute('role', 'region');
-      await expect(page.locator(`#${kind}-fit .exchange-rates-table-scroll-note`)).toBeVisible();
+      await expect(wrapper).toHaveAccessibleName('Exchange rates, horizontally scrollable');
+      const note = page.locator(`#${kind}-fit .exchange-rates-table-scroll-note`);
+      await expect(note).toHaveText('Scroll horizontally to see all columns.');
+      await expect(note).not.toHaveAttribute('hidden', '');
+      await expect(note).toHaveCSS('position', 'absolute');
+      await expect(note).toHaveCSS('clip-path', 'inset(50%)');
+      await expect(note).toHaveCSS('height', '1px');
       expect(await wrapper.evaluate(node => {
         node.style.scrollBehavior = 'auto';
         node.scrollLeft = getComputedStyle(node).direction === 'rtl' ? -node.scrollWidth : node.scrollWidth;
@@ -22,7 +28,7 @@ for (const direction of ['ltr', 'rtl']) {
       })).toBeTruthy();
       await wrapper.locator('input').fill('1');
       await expect(wrapper).not.toHaveAttribute('tabindex', '0');
-      await expect(page.locator(`#${kind}-fit .exchange-rates-table-scroll-note`)).toBeHidden();
+      await expect(note).toBeHidden();
     }
     await page.setViewportSize({ width: 1000, height: 900 });
     await expect(page.locator('.exchange-rates-table-reflow')).toHaveCount(0);
