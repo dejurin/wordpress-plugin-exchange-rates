@@ -392,6 +392,70 @@
       ]
     },
     {
+      "id": "ER-151-BADGE-NARROW",
+      "contract": "Keep badge credit readable in narrow columns and preserve access to rate information; keep wide badges unchanged.",
+      "recorded_scope": "1.5.1 hotfix acceptance",
+      "status": "registered",
+      "tests": [
+        "tests/browser/badge-footer-wrap.spec.js",
+        "tests/browser/compact-header-badge.spec.js"
+      ]
+    },
+    {
+      "id": "ER-151-AMP-BADGE",
+      "contract": "Render accessible badge rates and working attribution links without script on AMP pages.",
+      "recorded_scope": "1.5.1 hotfix acceptance",
+      "status": "registered",
+      "tests": [
+        "tests/amp-badge-wordpress.php"
+      ]
+    },
+    {
+      "id": "ER-151-BADGE-GENERATOR",
+      "contract": "Generate a valid Badge shortcode even when EUR is unavailable or equals the base currency.",
+      "recorded_scope": "1.5.1 hotfix acceptance",
+      "status": "registered",
+      "tests": [
+        "tests/badge-generator-wordpress.php"
+      ]
+    },
+    {
+      "id": "ER-151-NARROW-SINGLE-RATE",
+      "contract": "Fit a single-rate table in a fixed-height header without clipping the value or breaking keyboard access.",
+      "recorded_scope": "1.5.1 hotfix acceptance",
+      "status": "registered",
+      "tests": [
+        "tests/browser/table-compact-header.spec.js"
+      ]
+    },
+    {
+      "id": "ER-151-CONVERTER-THEME",
+      "contract": "Preserve converter title readability and the swap icon in host themes and narrow containers.",
+      "recorded_scope": "1.5.1 hotfix acceptance",
+      "status": "registered",
+      "tests": [
+        "tests/browser/converter-theme-style.spec.js"
+      ]
+    },
+    {
+      "id": "ER-151-ROCKET-FOOTER",
+      "contract": "Keep the footer stylesheet and its icon dependency in WP Rocket Used CSS on pages that render a plugin footer.",
+      "recorded_scope": "1.5.1 hotfix acceptance",
+      "status": "registered",
+      "tests": [
+        "tests/wp-rocket-footer-wordpress.php"
+      ]
+    },
+    {
+      "id": "ER-151-HISTORY-LABELS",
+      "contract": "Keep currency words intact in overflowing history tables, preserve the keyboard-accessible last column in LTR and RTL, and leave wide tables out of reflow.",
+      "recorded_scope": "1.5.1 legacy-site appearance acceptance",
+      "status": "registered",
+      "tests": [
+        "tests/browser/table-history-labels.spec.js"
+      ]
+    },
+    {
       "id": "ER-150-MISSING-HISTORY-INPUT",
       "contract": "Unavailable previous JPY rates remain unavailable without invalidating valid amounts, including zero, inverse conversion, recovery and multiple independent instances.",
       "recorded_scope": "1.5.0 table-fit preview input defect",

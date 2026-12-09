@@ -290,9 +290,10 @@ jQuery(document).ready(function() {
                 jQuery(wrapper).removeAttr('tabindex role aria-label');
             }
         }
-        if (compactRate) {
+        if (compactRate || history) {
             wrapper.addEventListener('keydown', function(event) {
-                if (event.target !== wrapper || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
+                if ((!compactRate && !wrapper.classList.contains('exchange-rates-table-reflow')) ||
+                    event.target !== wrapper || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
                     (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')) { return; }
                 var overflow = wrapper.scrollWidth - wrapper.clientWidth;
                 if (overflow <= 1) { return; }

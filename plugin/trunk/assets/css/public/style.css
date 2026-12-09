@@ -324,12 +324,19 @@
 	hyphens: none;
 }
 
+/* Keep complete words readable. Excess width stays in the table's scroll region. */
+.cr-exchange-rates .exchange-rates-table-history.exchange-rates-table-reflow .exchange-rates-table-label .text-truncate {
+	overflow-wrap: normal;
+	word-break: normal;
+	hyphens: none;
+}
+
 .cr-exchange-rates .exchange-rates-table-history.exchange-rates-table-reflow .exchange-rates-table-label .d-flex-wrap {
-	min-width: 0;
+	min-width: min-content;
 }
 
 .cr-exchange-rates .exchange-rates-table-history.exchange-rates-table-reflow .exchange-rates-table-stacked {
-	grid-template-columns: auto minmax(0, 1fr);
+	grid-template-columns: auto minmax(min-content, 1fr);
 }
 
 .cr-exchange-rates .exchange-rates-table-history.exchange-rates-table-compact table th,

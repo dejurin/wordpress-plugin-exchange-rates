@@ -574,6 +574,7 @@ Alternative market rates, such as Argentina's dollar blue, are selected through 
 
 = 1.5.1 =
 * Wrap badge attribution inside narrow columns without changing wider badge layouts.
+* Keep currency names readable in narrow tables with history by wrapping between words and keeping the remaining columns scrollable with the keyboard.
 * Fit an overflowing single-rate table by moving the amount next to or below the currency code. Keep keyboard scrolling for values that still do not fit.
 * Preserve the footer and icon styles on pages where WP Rocket Remove Unused CSS would otherwise strip them.
 * Select an available quote currency in the Badge shortcode generator when EUR is unavailable or is already the base.

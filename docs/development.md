@@ -625,6 +625,22 @@ Run `tests/browser/table-compact-header.spec.js` with the guarded browser layout
 fixture for both renderers in LTR/RTL, including resize and an oversized value,
 and `table-fit.spec.js` for the unchanged history behavior.
 
+### Readable currency names in narrow history tables
+
+When a history table already needs reflow, preserve whole words in names and
+regions and allow the label column to keep its minimum readable width. The
+existing scroll region keeps its last column reachable in LTR and RTL. A focused
+narrow history region reuses the compact-rate arrow-key handler so scrolling
+works consistently across browsers. Editable controls keep their own key
+behavior. The table may scroll farther on very narrow screens. Already fitting,
+single-rate and non-history tables are outside the change. No data changes are
+needed; revert the scoped CSS and keyboard handler to restore prior behavior.
+
+Run `tests/browser/table-history-labels.spec.js`: it checks actual text
+fragments, outer-page containment, keyboard scrolling and the last column at
+320 and 390 px in both directions, with and without flags, for both renderers.
+Widening the same viewport to 1280 px checks that reflow is inactive.
+
 ### Footer styles with WP Rocket Remove Unused CSS
 
 When an Exchange Rates footer renders, the WP Rocket external stylesheet

@@ -18,6 +18,10 @@ add_action( 'init', function () {
 			array( 'local_time' => '2026-01-02 12:00:00', 'put_time' => '2026-01-02 12:01:00', 'rates' => array( 'USD' => 1, 'EUR' => 1.25, 'GBP' => 0.9, 'JPY' => 0.01, 'BRL' => 1 ) ),
 			array( 'local_time' => '2026-01-01 12:00:00', 'put_time' => '2026-01-01 12:01:00', 'rates' => array( 'USD' => 1, 'EUR' => 1.2, 'GBP' => 1, 'JPY' => 0.009, 'BRL' => 1 ) ),
 		) );
+		if ( isset( $_GET['history-labels'] ) ) {
+			$rates['data'][0]['rates'] += array( 'ILS' => 3.266646, 'TRY' => 51.023589, 'EGP' => 53.917422, 'THB' => 33.835042, 'BDT' => 124.573706, 'ZAR' => 17.378637 );
+			$rates['data'][1]['rates'] += array( 'ILS' => 3.267273, 'TRY' => 50.98, 'EGP' => 53.94, 'THB' => 33.98, 'BDT' => 124.6, 'ZAR' => 17.41 );
+		}
 		if ( isset( $_GET['no-history'] ) ) {
 			unset( $rates['data'][1] );
 		}
@@ -56,6 +60,19 @@ add_action( 'template_redirect', function () {
 	}
 	if ( isset( $_GET['compact-header'] ) ) {
 		$cases = array( 'header' => array( 'currency_list' => 'BRL', 'code' => true, 'base_show' => false, 'border' => false, 'flag_type' => 'rectangular', 'flag_size' => 20, 'table_headers_show' => false, 'symbol' => true, 'decimals' => 4 ) );
+	}
+	if ( isset( $_GET['history-labels'] ) ) {
+		$history_labels = array(
+			'currency_list' => 'EUR,ILS,TRY,EGP,THB,BDT,ZAR',
+			'region' => true,
+			'flag_type' => 'circular',
+			'flag_size' => 32,
+			'table_headers_code_show' => true,
+			'table_headers_previous_close_show' => true,
+			'table_headers_changes_show' => true,
+			'amount_active' => true,
+		);
+		$cases = array( 'history-labels' => $history_labels, 'history-no-flags' => array_merge( $history_labels, array( 'flag_type' => 'none' ) ) );
 	}
 	if ( isset( $_GET['fit'] ) ) {
 		$cases = array( 'fit' => array( 'currency_list' => 'EUR,GBP,JPY', 'code' => true, 'flag_type' => 'none', 'amount_active' => true, 'table_headers_previous_close_show' => true, 'table_headers_changes_show' => true ) );
