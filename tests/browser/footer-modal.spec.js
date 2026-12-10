@@ -49,7 +49,11 @@ for (const width of [320, 390, 1064]) {
       await expect(dialog.locator('h2')).toBeFocused();
       await expect(dialog.locator('[data-er-modal-date]')).toHaveAttribute('datetime', new Date(date).toISOString());
       await expect(dialog.locator('[data-er-modal-date]')).toContainText('UTC');
-      await expect(dialog.locator('.er-dialog-details dt')).toHaveText(['Source', 'Check:', 'Latest change:']);
+      const sameProvider = await opener.getAttribute('data-source-url') === 'https://currencyrate.today/';
+      await expect(dialog.locator('.er-dialog-details dt')).toHaveText([
+        sameProvider ? 'Source/API:' : 'Source', 'Check:', 'Latest change:',
+      ]);
+      await expect(dialog.locator('.er-dialog-api')).toHaveCount(sameProvider ? 0 : 1);
       await expect(dialog.locator('[data-er-modal-recorded]')).toHaveAttribute('datetime', new Date(await opener.getAttribute('data-recorded-at')).toISOString());
       for (const row of await dialog.locator('.er-dialog-details > div').all()) {
         expect(await row.evaluate(node => {
@@ -60,24 +64,25 @@ for (const width of [320, 390, 1064]) {
             (label.right <= value.left + 1 || label.bottom <= value.top + 1);
         })).toBe(true);
       }
-      await expect(dialog.locator('.er-dialog-disclaimer p')).toHaveText(disclaimer);
-      await expect(dialog.locator('.er-dialog-disclaimer')).not.toContainText('[WP_ExchangeRates]');
-      await expect(dialog.locator('.er-dialog-head .er-dialog-heading .er-dialog-search-marker')).toHaveText('[WP_ExchangeRates]');
-      await expect(dialog.locator('h2')).toHaveText('Data details');
-      await expect(dialog.locator('footer')).not.toContainText('[WP_ExchangeRates]');
-      expect((await dialog.textContent()).split('[WP_ExchangeRates]')).toHaveLength(2);
-      await expect(dialog).not.toContainText('[ExchangeRatesWP]');
-      await expect(dialog.locator('a').filter({ hasText: '[WP_ExchangeRates]' })).toHaveCount(0);
-      expect(await dialog.locator('.er-dialog-heading').evaluate(heading => {
-        const title = heading.querySelector('h2');
-        const marker = heading.querySelector('.er-dialog-search-marker');
-        const titleBounds = title.getBoundingClientRect();
-        const markerBounds = marker.getBoundingClientRect();
-        const bounds = heading.getBoundingClientRect();
-        return Boolean(title.compareDocumentPosition(marker) & Node.DOCUMENT_POSITION_FOLLOWING) &&
-          markerBounds.top >= titleBounds.bottom - 1 && markerBounds.height > 0 &&
-          markerBounds.left >= bounds.left - 1 && markerBounds.right <= bounds.right + 1 &&
-          markerBounds.bottom <= bounds.bottom + 1 && heading.scrollWidth <= heading.clientWidth + 1;
+      const paragraph = dialog.locator('.er-dialog-disclaimer p');
+      const disclaimerText = await paragraph.evaluate(node => {
+        const copy = node.cloneNode(true);
+        copy.querySelectorAll('img[alt]').forEach(image => image.replaceWith(image.alt));
+        return copy.textContent.trim();
+      });
+      expect(disclaimerText).toBe(`🔌 WP_Plugin: ${disclaimer}`);
+      await expect(dialog).toHaveAccessibleName('Exchange Rates');
+      await expect(dialog.locator('.er-dialog-search-marker, .er-dialog-plugin-id')).toHaveCount(0);
+      await expect(dialog).not.toContainText(/\[WP_ExchangeRates\]|\[ExchangeRatesWP\]|\[PluginID: WP_exchange-rates\]/);
+      expect(await dialog.locator('.er-dialog-head').evaluate(head => {
+        const heading = head.querySelector('h2');
+        const title = heading.getBoundingClientRect();
+        const close = head.querySelector('.er-dialog-close').getBoundingClientRect();
+        const bounds = head.closest('dialog').getBoundingClientRect();
+        return title.width > 0 && (title.right <= close.left + 1 || close.right <= title.left + 1) &&
+          heading.scrollWidth <= heading.clientWidth + 1 &&
+          [title, close].every(rect => rect.left >= bounds.left && rect.right <= bounds.right &&
+            rect.top >= bounds.top && rect.bottom <= bounds.bottom);
       })).toBe(true);
       expect(await dialog.locator('.er-dialog-plugin-identity').evaluate(identity => {
         const bounds = identity.getBoundingClientRect();

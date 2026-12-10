@@ -61,6 +61,9 @@ $expected = array(
 	'uk' => array( 'Increase: %s' => 'Зростання: %s', 'Decrease: %s' => 'Зниження: %s', 'Formatting' => 'Форматування', 'Swap currencies' => 'Поміняти валюти місцями' ),
 	'bg_BG' => array( 'Increase: %s' => 'Повишение: %s', 'Decrease: %s' => 'Понижение: %s', 'Force Data Update' => 'Принудително обновяване на данните', 'Swap currencies' => 'Размяна на валутите' ),
 );
+// The published 1.5.2 hotfix preserved the existing compiled translations.
+$catalog_project = '1.5.2' === trim( $version[1] )
+	? 'Exchange Rates 1.5.0' : $pot->get_header( 'Project-Id-Version' );
 foreach ( $expected as $locale => $samples ) {
 	$path = $root . '/languages/exchange-rates-' . $locale;
 	$po = new PO();
@@ -70,7 +73,8 @@ foreach ( $expected as $locale => $samples ) {
 	er_catalog_check( er_catalog_keys( $pot ) === er_catalog_keys( $po ), $locale . ': POT/PO keys match' );
 	er_catalog_check( er_catalog_keys( $po ) === er_catalog_keys( $mo ), $locale . ': PO/MO keys match' );
 	er_catalog_check( $locale === $po->get_header( 'Language' ), $locale . ': locale header' );
-	er_catalog_check( $pot->get_header( 'Project-Id-Version' ) === $po->get_header( 'Project-Id-Version' ), $locale . ': version header' );
+	er_catalog_check( $catalog_project === $po->get_header( 'Project-Id-Version' ), $locale . ': PO version header' );
+	er_catalog_check( $catalog_project === $mo->get_header( 'Project-Id-Version' ), $locale . ': MO version header' );
 	er_catalog_check( $pot->get_header( 'POT-Creation-Date' ) === $po->get_header( 'POT-Creation-Date' ), $locale . ': extraction date' );
 	er_catalog_check( 'Install.php' === $po->get_header( 'X-Poedit-WPHeader' ), $locale . ': entry-point case' );
 	er_catalog_check( $po->get_header( 'Plural-Forms' ) === $mo->get_header( 'Plural-Forms' ), $locale . ': plural header retained in MO' );

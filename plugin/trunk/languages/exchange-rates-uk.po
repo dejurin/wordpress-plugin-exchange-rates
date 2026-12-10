@@ -26,6 +26,7 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: Install.php
+#: src/Service/Footer.php:74
 msgid "Exchange Rates"
 msgstr "Курси валют"
 
@@ -390,7 +391,8 @@ msgstr "Показано останній коректний список дже
 msgid "Every 30 minutes"
 msgstr "Кожні 30 хвилин"
 
-#: src/Deactivation.php:15
+#: src/Deactivation.php:17
+#: src/Deactivation.php:57
 msgid ""
 "Unable to cancel exchange-rate updates. Please try deactivating the plugin "
 "again."
@@ -1947,80 +1949,88 @@ msgstr "Кол. попереднє закриття:"
 msgid "Changes col:"
 msgstr "Кол. змін:"
 
-#: src/Plugin.php:88
+#: src/Plugin.php:89
 msgid "Enter a valid amount using a dot for decimals."
 msgstr "Введіть коректну суму, використовуючи крапку для десяткової частини."
 
-#: src/Plugin.php:89
+#: src/Plugin.php:90
 msgid "Unable to calculate. Enter a valid amount."
 msgstr "Не вдалося виконати розрахунок. Введіть коректну суму."
 
-#: src/Plugin.php:90
+#: src/Plugin.php:91
 msgid "unavailable"
 msgstr "недоступно"
 
-#: src/Plugin.php:91 src/Service/Footer.php:49 src/Service/Footer.php:77
+#: src/Plugin.php:92
+#: src/Service/Footer.php:49
+#: src/Service/Footer.php:77
 #: src/Service/Footer.php:78
 msgid "Not available"
 msgstr "Немає даних"
 
-#: src/Plugin.php:92 src/Service/Footer.php:39 src/Widgets/Converter.php:93
+#: src/Plugin.php:93
+#: src/Service/Footer.php:39
+#: src/Widgets/Converter.php:93
 msgid "Unknown source"
 msgstr "Невідоме джерело"
 
-#: src/Plugin.php:93 src/Service/Footer.php:46
+#: src/Plugin.php:94
+#: src/Service/Footer.php:46
 msgid "Data details and disclaimer"
 msgstr "Відомості про дані та застереження"
 
-#: src/Plugin.php:94
+#: src/Plugin.php:95
 msgid "Rate date"
 msgstr "Дата курсу"
 
 #. translators: %s: ISO currency code.
-#: src/Plugin.php:96
 #, php-format
+#: src/Plugin.php:97
 msgid "Amount in %s"
 msgstr "Сума в %s"
 
-#: src/Plugin.php:97
+#: src/Plugin.php:98
 msgid "Amount in each listed currency"
 msgstr "Сума в кожній зазначеній валюті"
 
 #. translators: %s: ISO currency code.
-#: src/Plugin.php:99 src/Shortcodes/Badge.php:312
 #, php-format
+#: src/Plugin.php:100
+#: src/Shortcodes/Badge.php:312
 msgid "Exchange rates in %s"
 msgstr "Курси валют у %s"
 
 #. translators: %s: ISO currency code.
-#: src/Plugin.php:101 src/Shortcodes/Badge.php:312
 #, php-format
+#: src/Plugin.php:102
+#: src/Shortcodes/Badge.php:312
 msgid "Exchange rates for %s"
 msgstr "Курси валют для %s"
 
 #. translators: 1: amount, 2: ISO currency code.
-#: src/Plugin.php:103
 #, php-format
+#: src/Plugin.php:104
 msgid "Rates for %1$s %2$s."
 msgstr "Курси для %1$s %2$s."
 
 #. translators: %s: ISO currency code.
-#: src/Plugin.php:105
 #, php-format
+#: src/Plugin.php:106
 msgid "%s previous close"
 msgstr "%s, попереднє закриття"
 
-#: src/Plugin.php:106
+#: src/Plugin.php:107
 msgid "Scroll horizontally to see all columns."
 msgstr "Прокрутіть горизонтально, щоб побачити всі стовпці."
 
-#: src/Plugin.php:107
+#: src/Plugin.php:108
 msgid "Exchange rates, horizontally scrollable"
 msgstr "Курси валют, горизонтальне прокручування"
 
 #. translators: 1: amount, 2: source currency, 3: result, 4: target currency.
-#: src/Plugin.php:109 src/Shortcodes/Badge.php:273
 #, php-format
+#: src/Plugin.php:110
+#: src/Shortcodes/Badge.php:273
 msgid "%1$s %2$s equals %3$s %4$s"
 msgstr "%1$s %2$s дорівнює %3$s %4$s"
 
@@ -2105,16 +2115,16 @@ msgid "Exchange rate information"
 msgstr "Інформація про курс валют"
 
 #: src/Service/Footer.php:74
-msgid "Data details"
-msgstr "Відомості про дані"
-
-#: src/Service/Footer.php:74
 msgid "Close information"
 msgstr "Закрити інформацію"
 
 #: src/Service/Footer.php:76
 msgid "Source"
 msgstr "Джерело"
+
+#: src/Service/Footer.php:76
+msgid "Source/API:"
+msgstr "Джерело/API:"
 
 #: src/Service/Footer.php:77
 msgid "When the data service saved this entry; the rates may be unchanged"

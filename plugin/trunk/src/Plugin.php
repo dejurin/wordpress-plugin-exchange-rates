@@ -7,7 +7,7 @@ if (!defined('ABSPATH')) {
 }
 
 /**
- * @version 1.5.0
+ * @version 1.5.2
  */
 
 use Dejurin\ExchangeRates\Admin\Notices;
@@ -15,7 +15,7 @@ use Dejurin\ExchangeRates\Admin\Notices;
 
 class Plugin
 {
-    const VERSION = '1.5.0';
+    const VERSION = '1.5.2';
     const NAME = 'Exchange Rates';
     const PLUGIN_SLUG = 'exchange-rates';
     public $plugin_path = '';
@@ -44,6 +44,7 @@ class Plugin
         add_action( Cron\UpdateRates::$retry_action_name, array( '\\Dejurin\\ExchangeRates\\Cron\\UpdateRates', 'run_retry' ) );
         Cron\UpdateRates::register_task();
         Cron\UpdateRates::queue_if_due();
+        Deactivation::register_rollback( $this->plugin_path );
 
         /*
          * Add Badge shortcode.

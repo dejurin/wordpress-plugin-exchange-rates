@@ -2,7 +2,7 @@
 
 Read the [development contract](../CONTRIBUTING.md) before preparing changes or a release.
 
-The current target is **1.5.0**. The [current release handoff](releases/1.5.0-handoff.md) pins the merged source, frozen ZIP, successful main CI, publication allowlist and rollback references. The [release status](release-status.md) separates current and historical checks. The [1.4.2 candidate receipt](releases/1.4.2-final-candidate.md) is preserved separately. Older acceptance reports retain their historical versions and checksums.
+`main` tracks the published **1.5.2** payload. Development for **1.6.0** continues on `release/1.6.0`. The [release status](release-status.md) records both the public ZIP and reviewed package identities. Historical acceptance reports retain their original versions and checksums.
 
 ## Source and dependencies
 
@@ -20,9 +20,9 @@ only four POT/PO source catalogs, with all runtime files and compiled translatio
 unchanged; its [catalog refresh receipt](reviews/1.5.0-release-docs.md) remains
 historical evidence for that package.
 
-The current `f8da0df6…37ad1` ZIP is frozen after PR #42 and main CI. Its exact
+The historical 1.5.0 `f8da0df6…37ad1` ZIP was frozen after PR #42 and main CI. Its exact
 source/package identity, current-ZIP checks and earlier runtime-equivalent
-native/LocalWP matrix are separated in the [current handoff](releases/1.5.0-handoff.md)
+native/LocalWP matrix are separated in the [1.5.0 handoff](releases/1.5.0-handoff.md)
 and [release status](release-status.md). Preserve this package rather than
 rebuilding it for a documentation-only change.
 
@@ -49,7 +49,7 @@ P1/P2 issue. Subsequent documentation-only preparation keeps this plugin tree;
 its historical integration is recorded in
 [PR #41](https://github.com/dejurin/wordpress-plugin-exchange-rates/pull/41).
 The [October 29 preparation record](releases/1.5.0-preparation.md) retains that
-payload; use the [current handoff](releases/1.5.0-handoff.md) for publication.
+payload. The [1.5.0 handoff](releases/1.5.0-handoff.md) records the historical publication preparation.
 VoiceOver remains excluded from this rerun.
 
 The previous `e34b2ce0…7a2e` ZIP bundled 259 SVGs with two notices and changed the
@@ -119,7 +119,7 @@ a new package identity and checks appropriate to the affected behavior.
 PCP results supplement manual review and browser/accessibility acceptance; they
 do not establish WCAG/EAA certification or authorize publication. The current
 release's execution status and exact current-ZIP findings are tracked in the
-[current handoff](releases/1.5.0-handoff.md) and [release status](release-status.md).
+[1.5.0 handoff](releases/1.5.0-handoff.md) and [release status](release-status.md).
 
 For the prior `5a812eda…65c7` ZIP, [Plugin Check 2.1.0 was executed](reviews/1.5.0-plugin-check.md)
 in both static and runtime modes: each reported 9 errors and 22 warnings,
@@ -177,7 +177,7 @@ Always pass an explicit `docker compose -p <dedicated-test-project>` for release
 
 ### Rollback
 
-The [current handoff](releases/1.5.0-handoff.md#rollback-references) records the
+The [1.5.0 handoff](releases/1.5.0-handoff.md#rollback-references) records the
 frozen `f8da0df6…37ad1` package's verified round trip to `8e7b629c…c6dac`, the
 published 1.4.2 baseline and repository merge-revert identity. The following
 receipts retain their earlier package scopes.

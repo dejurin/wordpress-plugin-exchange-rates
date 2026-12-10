@@ -18,7 +18,11 @@
 .er-caption .dashicons{font-size:13px;width:13px;height:13px;line-height:1;flex-shrink:0;opacity:.68}
 .er-footer-slot{margin:0}
 .er-footer-converter.er-footer-slot{margin-inline:.8rem}
-.er-footer-badge.er-footer-slot{margin-block-start:.4rem}
+.cr-exchange-rates.er-footer-slot { margin-block-start:.4rem !important; }
+/* The caption owns this space. Keep the legacy margin on markup without a caption. */
+.cr-exchange-rates:has(+ .er-footer-slot) > :is(.widget-exchange-rates-currency-table,.widget-exchange-rates-currency-converter) {
+    margin-block-end:0 !important;
+}
 .er-footer-converter .er-caption{justify-content:center;gap:7px}
 .er-footer-badge .er-caption{justify-content:space-between;column-gap:12px}
 .er-badge-main{display:inline-flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:2px 7px;margin-inline-start:auto;max-width:100%;min-width:0}
@@ -38,7 +42,8 @@
 .er-footer-converter .er-date{gap:3px}
 }
 
-.er-badge-caption{background:transparent;box-shadow:none;display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap;gap:8px;padding:0;border:0;font:inherit;font-size:.75em;line-height:1.5;color:inherit}
+/* Wrap between the link and metadata groups, not inside either group. */
+.er-badge-caption{background:transparent;box-shadow:none;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:0;border:0;font:inherit;font-size:.75em;line-height:1.5;color:inherit}
 .er-badge-links{display:inline-flex;align-items:center;gap:6px;flex-shrink:0;white-space:nowrap}
 .er-badge-links a{color:inherit;font-weight:400;letter-spacing:normal;text-decoration:none;opacity:.8}
 
@@ -49,8 +54,7 @@
 .er-badge-caption .er-source-mark{display:block;flex-shrink:0;width:13px;height:13px;background-color:currentColor;-webkit-mask:url('vendor/heroicons/check-badge.svg') center/contain no-repeat;mask:url('vendor/heroicons/check-badge.svg') center/contain no-repeat;opacity:.75}
 .er-badge-data-meta{display:inline-flex;align-items:center;justify-content:flex-end;flex-wrap:nowrap;gap:6px;min-width:0;margin-inline-start:auto}
 .er-badge-data-separator{flex:0 0 auto;opacity:.35}
-.er-badge-data-button{display:inline-flex;align-items:center;flex:0 0 auto;min-height:24px;padding:0;border:0;border-radius:3px;background:transparent;color:inherit;opacity:.8;font:inherit;line-height:1.5;text-align:end;cursor:pointer}
-.er-badge-data-button:hover{opacity:1}
+.er-badge-data-button{display:inline-flex;align-items:center;flex:0 0 auto;min-height:24px;padding:0;border:0;border-radius:3px;background:transparent;color:inherit;opacity:1;font:inherit;line-height:1.5;text-align:end;cursor:pointer}
 .er-badge-data-button:focus-visible,.er-badge-links a:focus-visible{outline:2px solid currentColor;outline-offset:3px;opacity:1}
 .er-badge-data-source{display:inline-flex;align-items:center;gap:4px;min-width:0;flex:0 0 auto;opacity:.8}
 .er-badge-data-source-label{white-space:nowrap}
@@ -61,15 +65,36 @@
 @container er-widget (max-width:287px){.er-badge-caption{gap:3px}.er-badge-links{gap:3px}.er-badge-data-meta{gap:3px}.er-badge-data-source,.er-badge-data-time{gap:3px}}
 @media(pointer:coarse){.er-badge-data-button{min-height:32px}}
 
+/* Only fitted header badges move metadata into the existing information dialog. */
+.cr-exchange-rates.er-badge-compact .badge-leaders > span[aria-hidden="true"]:nth-child(2) {
+    padding-inline: 3px;
+}
+.er-badge-compact .er-footer-badge.er-footer-slot { margin-block-start:1px!important; }
+.er-badge-compact .er-badge-caption { justify-content:center; }
+.er-badge-compact .er-badge-links,
+.er-badge-compact .er-badge-data-source,
+.er-badge-compact .er-badge-data-separator,
+.er-badge-compact .er-badge-data-time > :not(.dashicons) { display:none; }
+.er-badge-compact .er-badge-data-meta { margin-inline:0; }
+.cr-exchange-rates.er-badge-compact .er-footer-slot button.er-badge-data-button {
+    justify-content:center;
+    min-inline-size:24px;
+    color:var(--er-badge-compact-fg, inherit)!important;
+    background:var(--er-badge-compact-bg, transparent)!important;
+}
+
+/* An unclosed theme link can reparent these sections before the script runs. */
+body > dl.er-dialog-details,
+body > section.er-dialog-disclaimer,
+body > footer.er-dialog-plugin{display:none!important}
+
 /* Keep theme display rules from revealing a closed dialog. */
 #exchange-rates-information:not([open]),#exchange-rates-information[hidden]{display:none!important}
 #exchange-rates-information[open]{display:block!important}
 #exchange-rates-information{box-sizing:border-box;position:fixed;inset:0;margin:auto;min-width:0;max-width:none;height:fit-content;min-height:0;overflow:auto;width:min(520px,calc(100% - 32px));max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);padding:24px;border:1px solid rgba(0,0,0,.12);border-radius:var(--radius,.4rem);background:#fff;color:#2f3237;font:inherit;box-shadow:0 12px 44px rgba(0,0,0,.12)}
 #exchange-rates-information::backdrop{background:rgba(0,0,0,.32)}
 #exchange-rates-information .er-dialog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:22px}
-#exchange-rates-information .er-dialog-heading{min-width:0}
-#exchange-rates-information .er-dialog-head h2{margin:0;color:inherit;font-family:inherit;font-size:18px;font-weight:600;line-height:1.4}
-#exchange-rates-information .er-dialog-search-marker{margin:4px 0 0;color:#687078;font:inherit;font-size:12px;font-weight:400;line-height:1.4;overflow-wrap:anywhere}
+#exchange-rates-information .er-dialog-head h2{min-width:0;margin:0;color:inherit;font-family:inherit;font-size:18px;font-weight:600;line-height:1.4}
 #exchange-rates-information .er-dialog-close{display:flex;align-items:center;justify-content:center;flex:0 0 36px;width:36px;height:36px;margin:-6px -6px -6px 0;padding:0;border:0;border-radius:3px;background:transparent;color:inherit;cursor:pointer}
 #exchange-rates-information .er-dialog-close .dashicons{font-size:20px;width:20px;height:20px;line-height:1}
 #exchange-rates-information .er-dialog-close:hover{background:rgba(0,0,0,.045)}
@@ -119,6 +144,7 @@ dialog#exchange-rates-information a[href]::after { content:none !important; }
     white-space:nowrap !important;
     text-overflow:clip !important;
 }
+.cr-exchange-rates.er-footer-slot a[href] { padding:0 !important; }
 .cr-exchange-rates.er-footer-slot .er-badge-caption { font-size:11.5px; }
 .cr-exchange-rates.er-footer-slot [data-er-info] {
     appearance:none !important;
@@ -166,7 +192,7 @@ dialog#exchange-rates-information :is(a,button):focus-visible {
 .cr-exchange-rates .widget-exchange-rates-currency-converter :is(input,select,button.swap) {
     border:1px solid #858b93!important;
 }
-.cr-exchange-rates .er-a11y-widget-title {
+.cr-exchange-rates .widget-exchange-rates-currency-converter .er-a11y-widget-title {
     margin:0;padding:0 0 .8rem;display:block;color:inherit;
     font-family:inherit;font-size:large;font-weight:bold;line-height:inherit;
 }

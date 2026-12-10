@@ -245,6 +245,7 @@
 /* Readable labels for current markup; retain the legacy helpers for cached HTML. */
 .cr-exchange-rates .widget-exchange-rates-currency-table table.exchange-rates-table-full {
 	width: 100%;
+	table-layout: auto;
 }
 
 .cr-exchange-rates .widget-exchange-rates-currency-table table.exchange-rates-table-full th:first-child {
@@ -323,12 +324,19 @@
 	hyphens: none;
 }
 
+/* Keep complete words readable. Excess width stays in the table's scroll region. */
+.cr-exchange-rates .exchange-rates-table-history.exchange-rates-table-reflow .exchange-rates-table-label .text-truncate {
+	overflow-wrap: normal;
+	word-break: normal;
+	hyphens: none;
+}
+
 .cr-exchange-rates .exchange-rates-table-history.exchange-rates-table-reflow .exchange-rates-table-label .d-flex-wrap {
-	min-width: 0;
+	min-width: min-content;
 }
 
 .cr-exchange-rates .exchange-rates-table-history.exchange-rates-table-reflow .exchange-rates-table-stacked {
-	grid-template-columns: auto minmax(0, 1fr);
+	grid-template-columns: auto minmax(min-content, 1fr);
 }
 
 .cr-exchange-rates .exchange-rates-table-history.exchange-rates-table-compact table th,
@@ -341,10 +349,75 @@
 	--er-price-cell-padding: 0.25rem;
 }
 
+/* Fit a measured, overflowing single-code rate without changing the other tables. */
+.cr-exchange-rates .exchange-rates-single-rate-fit table.exchange-rates-table-full {
+	width: auto;
+	max-width: 100%;
+}
+
+.cr-exchange-rates .exchange-rates-single-rate-fit table.exchange-rates-table-full th:first-child {
+	width: auto;
+}
+
+.cr-exchange-rates .widget-exchange-rates-currency-table.exchange-rates-single-rate-fit .exchange-rates-table-label {
+	column-gap: 4px;
+}
+
+.cr-exchange-rates .widget-exchange-rates-currency-table.exchange-rates-single-rate-fit .exchange-rates-table-label .d-flex-wrap {
+	min-width: 0;
+}
+
+.cr-exchange-rates .widget-exchange-rates-currency-table.exchange-rates-single-rate-fit table th,
+.cr-exchange-rates .widget-exchange-rates-currency-table.exchange-rates-single-rate-fit table td.exchange-rates-table-price {
+	padding-inline: 3px !important;
+}
+
+.cr-exchange-rates .widget-exchange-rates-currency-table.exchange-rates-single-rate-fit table td.exchange-rates-table-price {
+	text-align: start !important;
+	position: static;
+}
+
+.cr-exchange-rates .widget-exchange-rates-currency-table.exchange-rates-single-rate-fit table.exchange-rates-table-trends .exchange-rates-table-price img.exchange-rates-trend {
+	position: static;
+	display: inline-block;
+	vertical-align: middle;
+	transform: none;
+	margin-inline-start: 4px !important;
+}
+
+.cr-exchange-rates .exchange-rates-single-rate-stack table.exchange-rates-table-full {
+	width: 100%;
+}
+
+.cr-exchange-rates .exchange-rates-single-rate-stack table tr,
+.cr-exchange-rates .exchange-rates-single-rate-stack table :is(th, td) {
+	display: block;
+}
+
+.cr-exchange-rates .exchange-rates-single-rate-stack table.exchange-rates-table-full th:first-child,
+.cr-exchange-rates .exchange-rates-single-rate-stack table td {
+	width: auto;
+	line-height: 1.24;
+}
+
+.cr-exchange-rates .widget-exchange-rates-currency-table.exchange-rates-single-rate-stack table th {
+	padding-block-end: 0 !important;
+	border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.cr-exchange-rates .widget-exchange-rates-currency-table.exchange-rates-single-rate-stack table td {
+	padding-block-start: 0 !important;
+	border-radius: 0 0 var(--radius) var(--radius);
+}
+
 .cr-exchange-rates .exchange-rates-table-scroll-note {
+	/* Preserve intrinsic width in shrink-to-fit themes and keep the text accessible. */
 	font: inherit;
 	font-size: 0.85em;
-	margin: 0 0 8px;
+	margin: 0;
+	height: 0;
+	opacity: 0;
+	overflow: hidden;
 }
 
 .cr-exchange-rates .exchange-rates-table-scroll-note[hidden] {
@@ -522,6 +595,7 @@
 .cr-exchange-rates .widget-exchange-rates-currency-converter button.swap svg {
 	width: 24px;
 	height: 24px;
+	flex: none;
 	fill: var(--lt-color-gray-700);
 }
 
@@ -561,4 +635,12 @@
 [dir="rtl"] .cr-exchange-rates.shortcode-exchange-rates-badge .badge-leaders > span + span {
 	text-align: left;
 	justify-content: flex-start;
+}
+
+/* Keep page sizing and horizontal scrolling on the table wrapper. */
+.cr-exchange-rates .widget-exchange-rates-currency-table.table-responsive:has(> table.exchange-rates-table-full) {
+  contain: inline-size;
+}
+.cr-exchange-rates .widget-exchange-rates-currency-table.table-responsive > table.exchange-rates-table-full {
+  display: table;
 }

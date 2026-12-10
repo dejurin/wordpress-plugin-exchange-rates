@@ -18,6 +18,10 @@ add_action( 'init', function () {
 			array( 'local_time' => '2026-01-02 12:00:00', 'put_time' => '2026-01-02 12:01:00', 'rates' => array( 'USD' => 1, 'EUR' => 1.25, 'GBP' => 0.9, 'JPY' => 0.01, 'BRL' => 1 ) ),
 			array( 'local_time' => '2026-01-01 12:00:00', 'put_time' => '2026-01-01 12:01:00', 'rates' => array( 'USD' => 1, 'EUR' => 1.2, 'GBP' => 1, 'JPY' => 0.009, 'BRL' => 1 ) ),
 		) );
+		if ( isset( $_GET['history-labels'] ) ) {
+			$rates['data'][0]['rates'] += array( 'ILS' => 3.266646, 'TRY' => 51.023589, 'EGP' => 53.917422, 'THB' => 33.835042, 'BDT' => 124.573706, 'ZAR' => 17.378637 );
+			$rates['data'][1]['rates'] += array( 'ILS' => 3.267273, 'TRY' => 50.98, 'EGP' => 53.94, 'THB' => 33.98, 'BDT' => 124.6, 'ZAR' => 17.41 );
+		}
 		if ( isset( $_GET['no-history'] ) ) {
 			unset( $rates['data'][1] );
 		}
@@ -54,6 +58,22 @@ add_action( 'template_redirect', function () {
 			$cases[ 'grid-' . $mask ] = array( 'code' => (bool) ( $mask & 8 ), 'table_headers_show' => (bool) ( $mask & 16 ), 'table_headers_code_show' => (bool) ( $mask & 1 ), 'table_headers_previous_close_show' => (bool) ( $mask & 2 ), 'table_headers_changes_show' => (bool) ( $mask & 4 ), 'amount_active' => true, 'flag_type' => 'none' );
 		}
 	}
+	if ( isset( $_GET['compact-header'] ) ) {
+		$cases = array( 'header' => array( 'currency_list' => 'BRL', 'code' => true, 'base_show' => false, 'border' => false, 'flag_type' => 'rectangular', 'flag_size' => 20, 'table_headers_show' => false, 'symbol' => true, 'decimals' => 4 ) );
+	}
+	if ( isset( $_GET['history-labels'] ) ) {
+		$history_labels = array(
+			'currency_list' => 'EUR,ILS,TRY,EGP,THB,BDT,ZAR',
+			'region' => true,
+			'flag_type' => 'circular',
+			'flag_size' => 32,
+			'table_headers_code_show' => true,
+			'table_headers_previous_close_show' => true,
+			'table_headers_changes_show' => true,
+			'amount_active' => true,
+		);
+		$cases = array( 'history-labels' => $history_labels, 'history-no-flags' => array_merge( $history_labels, array( 'flag_type' => 'none' ) ) );
+	}
 	if ( isset( $_GET['fit'] ) ) {
 		$cases = array( 'fit' => array( 'currency_list' => 'EUR,GBP,JPY', 'code' => true, 'flag_type' => 'none', 'amount_active' => true, 'table_headers_previous_close_show' => true, 'table_headers_changes_show' => true ) );
 		if ( isset( $_GET['custom'] ) ) {
@@ -65,6 +85,9 @@ add_action( 'template_redirect', function () {
 	echo '<!doctype html><html lang="en" dir="' . ( is_rtl() ? 'rtl' : 'ltr' ) . '"><head><meta name="viewport" content="width=device-width,initial-scale=1">';
 	wp_head();
 	echo '<style>body{margin:16px;font:15px/1.5 Arial,sans-serif}section{max-width:640px;margin-bottom:24px}</style></head><body><h1>Table layout regression fixtures</h1>';
+	if ( isset( $_GET['compact-header'] ) ) {
+		echo '<style>section{inline-size:200px}section[id$=-header]{font-size:20px;block-size:118px;position:relative;margin-block-end:0}section[id$=-header] h2{display:none}section[id$=-header] td{min-inline-size:96px}section[id$=-header] .after-header{position:absolute;inset-block-start:100%;block-size:8px;inline-size:100%;background:#353535}@media(max-width:500px){section[id$=-header]{inline-size:125px;block-size:133px}}</style>';
+	}
 	$number = 9000;
 	foreach ( $cases as $name => $case ) {
 		$attributes = array_merge( $common, $case );
@@ -82,6 +105,9 @@ add_action( 'template_redirect', function () {
 				$widget = new \Dejurin\ExchangeRates\Widgets\Table();
 				$widget->_set( $number++ );
 				$widget->widget( array( 'before_widget' => '<div>', 'after_widget' => '</div>' ), $attributes );
+			}
+			if ( isset( $_GET['compact-header'] ) ) {
+				echo '<div class="after-header" aria-hidden="true"></div>';
 			}
 			echo '</section>';
 		}

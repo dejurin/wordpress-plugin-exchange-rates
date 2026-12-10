@@ -10,6 +10,7 @@ function esc_attr__( $text, $domain ) { return esc_attr( $text ); }
 function esc_html_e( $text, $domain ) { echo esc_html( $text ); }
 function esc_attr_e( $text, $domain ) { echo esc_attr( $text ); }
 function add_action() {}
+function add_filter() {}
 require __DIR__ . '/../plugin/trunk/src/Plugin.php';
 require __DIR__ . '/../plugin/trunk/src/Models/Sources.php';
 $file = __DIR__ . '/../plugin/trunk/src/Service/Footer.php';
@@ -84,20 +85,19 @@ check_footer( false !== strpos( $offset_xpath->query( '//button[@data-er-info]' 
 ob_start(); Footer::render_dialog(); $modal = ob_get_clean();
 check_footer( false !== strpos( $modal, 'hidden style="display:none!important"' ), 'Dialog has no-script closed guard' );
 $modal_xpath = footer_xpath( $modal );
+check_footer( 1 === $modal_xpath->query( '//dialog[@aria-labelledby="exchange-rates-information-title"]//h2[@id="exchange-rates-information-title" and .="Exchange Rates"]' )->length, 'The dialog is named by its Exchange Rates heading' );
 $disclaimer = $modal_xpath->query( '//*[contains(concat(" ", normalize-space(@class), " "), " er-dialog-disclaimer ")]//p' )->item( 0 );
-$heading_marker = $modal_xpath->query( '//*[contains(concat(" ", normalize-space(@class), " "), " er-dialog-head ")]//*[contains(concat(" ", normalize-space(@class), " "), " er-dialog-heading ")]//*[contains(concat(" ", normalize-space(@class), " "), " er-dialog-search-marker ")]' )->item( 0 );
-check_footer( $disclaimer && 'Exchange rates are provided for reference only and may be delayed. Displayed rates may differ from those available for actual transactions. Confirm the final rate and applicable fees with your bank, exchange service or payment provider before making a transaction.' === $disclaimer->textContent, 'Reference disclaimer has the exact approved wording' );
-check_footer( 1 === substr_count( $modal, '[WP_ExchangeRates]' ), 'Search marker occurs exactly once' );
-check_footer( false === strpos( $modal, '[ExchangeRatesWP]' ), 'Previous search marker is absent from current footer output' );
-check_footer( $heading_marker && '[WP_ExchangeRates]' === $heading_marker->textContent, 'Search marker belongs to dialog heading group' );
-check_footer( 1 === $modal_xpath->query( '//h2[@id="exchange-rates-information-title"]/following-sibling::*[contains(concat(" ", normalize-space(@class), " "), " er-dialog-search-marker ")]' )->length, 'Search marker follows the modal title as a separate element' );
-check_footer( 0 === $modal_xpath->query( '//h2[contains(., "[WP_ExchangeRates]")] | //footer[contains(., "[WP_ExchangeRates]")]' )->length, 'Search marker stays outside title text and footer identity' );
-check_footer( $disclaimer && false === strpos( $disclaimer->textContent, '[WP_ExchangeRates]' ), 'Search marker stays outside the disclaimer' );
-check_footer( 0 === $modal_xpath->query( '//a[contains(., "[WP_ExchangeRates]")]' )->length, 'Search marker does not change any backlink anchor' );
+check_footer( $disclaimer && '🔌 WP_Plugin: Exchange rates are provided for reference only and may be delayed. Displayed rates may differ from those available for actual transactions. Confirm the final rate and applicable fees with your bank, exchange service or payment provider before making a transaction.' === $disclaimer->textContent, 'Reference disclaimer has the exact approved wording and prefix' );
+check_footer( 1 === substr_count( $modal, '🔌 WP_Plugin: ' ), 'The prefix occurs once in the shared dialog' );
+check_footer( 0 === $modal_xpath->query( '//*[@class="er-dialog-search-marker" or @class="er-dialog-plugin-id"]' )->length, 'Standalone marker elements are absent' );
+foreach ( array( '[ExchangeRatesWP]', '[WP_ExchangeRates]', '[PluginID: WP_exchange-rates]' ) as $retired_marker ) {
+    check_footer( false === strpos( $modal, $retired_marker ), 'Retired marker absent: ' . $retired_marker );
+}
 check_footer( 3 === $modal_xpath->query( '//a' )->length && 2 === $modal_xpath->query( '//a[@href]' )->length, 'Shared dialog preserves link count and initially inert source link' );
 check_footer( 1 === $modal_xpath->query( '//a[@href="https://wordpress.org/plugins/exchange-rates/" and @target="_blank" and @rel="noreferrer noopener nofollow"]' )->length, 'Shared plugin backlink attributes are unchanged' );
 check_footer( 1 === $modal_xpath->query( '//a[@href="https://currencyrate.today/" and @target="_blank" and @rel="noreferrer noopener nofollow"]' )->length, 'Shared API backlink attributes are unchanged' );
-check_footer( false !== strpos( $modal, '1.5.0' ), 'Plugin version comes from runtime' );
+check_footer( 1 === $modal_xpath->query( '//dt[@data-er-source-api-label="Source/API:" and text()="Source"]' )->length, 'The shared source row supplies both labels for the active widget' );
+check_footer( false !== strpos( $modal, \Dejurin\ExchangeRates\Plugin::VERSION ), 'Plugin version comes from runtime' );
 check_footer( 1 === preg_match( '/<dt[^>]*>Check:<\/dt><dd><time data-er-modal-recorded>/', $modal ), 'Published Check label retains the saved-entry timestamp' );
 check_footer( 1 === preg_match( '/<dt[^>]*>Latest change:<\/dt><dd><time data-er-modal-date>/', $modal ), 'Published Latest change label retains the source timestamp' );
 check_footer( strpos( $modal, '>Check:</dt>' ) < strpos( $modal, '>Latest change:</dt>' ), 'Published date-label order is retained' );

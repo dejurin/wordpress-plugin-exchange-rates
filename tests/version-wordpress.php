@@ -82,14 +82,12 @@ try {
 
     ob_start(); \Dejurin\ExchangeRates\Service\Footer::render_dialog(); $dialog = ob_get_clean();
     $dialog_xpath = rendered_version_xpath($dialog);
+    check_rendered_version( __( 'Exchange Rates', 'exchange-rates' ), $dialog_xpath->evaluate( 'string(//dialog[@aria-labelledby="exchange-rates-information-title"]//h2[@id="exchange-rates-information-title"])' ), 'Shared dialog uses the translated plugin name as its heading' );
     check_rendered_version( 1, $dialog_xpath->query('//a[@href="https://wordpress.org/plugins/exchange-rates/" and contains(@rel,"nofollow")]')->length, 'Shared plugin link retains rel' );
     check_rendered_version( true, false !== strpos($dialog, Plugin::VERSION), 'Shared dialog displays runtime version' );
-    check_rendered_version( 1, substr_count( $dialog, '[WP_ExchangeRates]' ), 'Shared dialog retains one search marker' );
-    check_rendered_version( false, false !== strpos( $dialog, '[ExchangeRatesWP]' ), 'Previous search marker is absent from current footer output' );
-    check_rendered_version( 1, $dialog_xpath->query( '//*[contains(concat(" ", normalize-space(@class), " "), " er-dialog-head ")]//*[contains(concat(" ", normalize-space(@class), " "), " er-dialog-heading ")]//*[contains(concat(" ", normalize-space(@class), " "), " er-dialog-search-marker ") and .="[WP_ExchangeRates]"]' )->length, 'Search marker belongs to dialog heading group' );
-    check_rendered_version( 1, $dialog_xpath->query( '//h2[@id="exchange-rates-information-title"]/following-sibling::*[contains(concat(" ", normalize-space(@class), " "), " er-dialog-search-marker ")]' )->length, 'Search marker follows the modal title as a separate element' );
-    check_rendered_version( 0, $dialog_xpath->query( '//h2[contains(., "[WP_ExchangeRates]")] | //footer[contains(., "[WP_ExchangeRates]")] | //a[contains(., "[WP_ExchangeRates]")]' )->length, 'Search marker stays outside title text, footer and backlink anchors' );
-    check_rendered_version( 0, $dialog_xpath->query( '//*[contains(concat(" ", normalize-space(@class), " "), " er-dialog-disclaimer ") and contains(., "[WP_ExchangeRates]")]' )->length, 'Search marker stays outside translated disclaimer' );
+    check_rendered_version( 1, substr_count( $dialog, '🔌 WP_Plugin: ' ), 'Shared dialog uses one disclaimer prefix' );
+    check_rendered_version( 1, $dialog_xpath->query( '//section[@aria-labelledby="exchange-rates-disclaimer-title"]/p[starts-with(., "🔌 WP_Plugin: ")]' )->length, 'Prefix starts the disclaimer paragraph' );
+    check_rendered_version( 0, $dialog_xpath->query( '//*[@class="er-dialog-search-marker" or @class="er-dialog-plugin-id"]' )->length, 'Standalone marker elements are absent' );
 
 	$current = array();
 	foreach ( render_version_cases() as $name => $html ) {

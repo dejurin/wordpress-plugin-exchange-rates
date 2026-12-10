@@ -1,6 +1,35 @@
 (() => {
     'use strict';
     const messages = window.exchangeRatesMessages || {};
+    function repairSplitDialog(dialog) {
+        // An unclosed theme link can leave the dialog heading in the link and
+        // move the remaining sections beside it. Only recover that exact shape.
+        const host = dialog.parentElement;
+        if (!host || !host.matches('a') || host.parentElement !== document.body ||
+            host.childElementCount !== 1 || dialog.childElementCount !== 1 ||
+            !dialog.firstElementChild.matches('.er-dialog-head')) { return; }
+
+        const details = host.nextElementSibling;
+        const disclaimer = details && details.nextElementSibling;
+        const footer = disclaimer && disclaimer.nextElementSibling;
+        if (!details || !details.matches('dl.er-dialog-details') ||
+            !details.querySelector('[data-er-modal-source] [data-er-modal-source-name]') ||
+            !details.querySelector('[data-er-modal-date]') || !details.querySelector('[data-er-modal-recorded]') ||
+            !disclaimer || !disclaimer.matches('section.er-dialog-disclaimer[aria-labelledby]') ||
+            disclaimer.getAttribute('aria-labelledby') !== (disclaimer.querySelector('h3[id]') || {}).id ||
+            !footer || !footer.matches('footer.er-dialog-plugin') ||
+            !footer.querySelector('.er-dialog-plugin-identity') || !footer.querySelector('.er-dialog-api')) { return; }
+
+        // The parser can clone an empty copy of the enclosing theme link.
+        details.querySelectorAll('a:not([data-er-modal-source])').forEach(link => {
+            if (!link.hasChildNodes()) { link.remove(); }
+        });
+        dialog.appendChild(details);
+        dialog.appendChild(disclaimer);
+        dialog.appendChild(footer);
+        document.body.appendChild(dialog);
+    }
+
     const dialog = document.querySelector('#exchange-rates-information');
     if (!dialog) {
         return;
@@ -10,21 +39,57 @@
         dialog.style.setProperty('display', 'none', 'important');
     };
     hideDialog();
-    // Unsupported browsers keep the information inert and out of document flow.
-    if (typeof window.HTMLDialogElement !== 'function' ||
+    if (!dialog.querySelector('[data-er-modal-source]')) { repairSplitDialog(dialog); }
+    const closeButton = dialog.querySelector('.er-dialog-close');
+    const sourceLink = dialog.querySelector('[data-er-modal-source]');
+    const sourceName = sourceLink && sourceLink.querySelector('[data-er-modal-source-name]');
+    const apiCredit = dialog.querySelector('.er-dialog-api');
+    const apiLink = apiCredit && apiCredit.querySelector('a[href]');
+    const apiName = apiLink && apiLink.querySelector('.er-dialog-link-label');
+    const openers = document.querySelectorAll('.er-footer-slot [data-er-info]');
+    // Keep static captions usable if essential markup or modal support is absent.
+    if (!closeButton || !sourceName || typeof window.HTMLDialogElement !== 'function' ||
         !(dialog instanceof window.HTMLDialogElement) ||
         typeof dialog.showModal !== 'function' || typeof dialog.close !== 'function') {
-        document.querySelectorAll('.er-footer-slot [data-er-info]').forEach(button => {
+        openers.forEach(button => {
             button.disabled = true;
             button.removeAttribute('aria-haspopup');
             button.removeAttribute('aria-controls');
         });
         return;
     }
-    const closeButton = dialog.querySelector('.er-dialog-close');
     const initialFocus = dialog.querySelector('[data-er-initial-focus]') || closeButton;
     const date = dialog.querySelector('[data-er-modal-date]');
     const recorded = dialog.querySelector('[data-er-modal-recorded]');
+    const sourceLabel = dialog.querySelector('[data-er-source-api-label]');
+    const originalLabel = sourceLabel && sourceLabel.textContent;
+    const apiFooter = apiCredit && apiCredit.parentElement;
+    let compactLink = null;
+    const badges = Array.from(document.querySelectorAll('.shortcode-exchange-rates-badge')).filter(badge => badge.querySelector('.er-badge-data-button[data-er-info]'));
+    const updateBadge = (badge, width) => {
+        const compact = width > 0 && width <= 90;
+        if (compact === badge.classList.contains('er-badge-compact')) { return; }
+        if (compact) {
+            const amount = badge.querySelector('.badge-leaders > span:nth-child(2)');
+            if (amount) {
+                const colors = getComputedStyle(amount);
+                badge.style.setProperty('--er-badge-compact-fg', colors.color);
+                badge.style.setProperty('--er-badge-compact-bg', colors.backgroundColor);
+            }
+        }
+        badge.classList.toggle('er-badge-compact', compact);
+    };
+    badges.forEach(badge => updateBadge(badge, badge.clientWidth));
+    if (typeof window.ResizeObserver === 'function' && badges.length) {
+        const observer = new ResizeObserver(entries => {
+            window.requestAnimationFrame(() => {
+                for (const { target } of entries) { updateBadge(target, target.clientWidth); }
+            });
+        });
+        badges.forEach(badge => observer.observe(badge));
+    } else if (badges.length) {
+        window.addEventListener('resize', () => badges.forEach(badge => updateBadge(badge, badge.clientWidth)));
+    }
     const formatter = new Intl.DateTimeFormat('en-GB', {
         day: '2-digit', month: 'short', year: 'numeric',
         hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'UTC'
@@ -60,17 +125,33 @@
         finishClose();
     }
 
-    document.querySelectorAll('[data-er-info]').forEach(button => {
+    openers.forEach(button => {
         button.addEventListener('click', () => {
             if (dialog.open) { return; }
             if (scrollLocked) { finishClose(); }
             const timestamp = button.querySelector('time');
             const value = timestamp && timestamp.dateTime;
-            const sourceLink = dialog.querySelector('[data-er-modal-source]');
             sourceLink.removeAttribute('href');
-            dialog.querySelector('[data-er-modal-source-name]').textContent = button.dataset.sourceName || messages.unknownSource || 'Unknown source';
+            sourceName.textContent = button.dataset.sourceName || messages.unknownSource || 'Unknown source';
             if (/^https?:\/\//i.test(button.dataset.sourceUrl || '')) {
                 sourceLink.href = button.dataset.sourceUrl;
+            }
+            if (sourceLabel && apiLink && apiName) {
+                const combined = sourceLink.href === apiLink.href;
+                sourceLabel.textContent = combined ? sourceLabel.dataset.erSourceApiLabel : originalLabel;
+                if (combined) {
+                    sourceName.textContent = apiName.textContent;
+                    apiCredit.remove();
+                } else if (!apiCredit.parentNode) {
+                    apiFooter.appendChild(apiCredit);
+                }
+            }
+            if (compactLink) { compactLink.remove(); compactLink = null; }
+            const compactBadge = button.closest('.er-badge-compact');
+            const pairLink = compactBadge && compactBadge.querySelector('.er-badge-links > a[href]');
+            if (pairLink && apiFooter) {
+                compactLink = pairLink.cloneNode(true);
+                apiFooter.appendChild(compactLink);
             }
             setTimestamp(date, value);
             setTimestamp(recorded, button.dataset.recordedAt);

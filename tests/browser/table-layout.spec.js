@@ -102,7 +102,10 @@ for (const direction of ['ltr', 'rtl']) {
           const size = await section.locator('.table-responsive').evaluate(el => ({ viewport: el.clientWidth, content: el.scrollWidth, table: el.querySelector('table').getBoundingClientRect().width }));
           if (size.content > size.viewport + 1) {
             await expect(section.locator('.table-responsive')).toHaveAttribute('tabindex', '0');
-            await expect(section.locator('.exchange-rates-table-scroll-note')).toBeVisible();
+            const note = section.locator('.exchange-rates-table-scroll-note');
+            await expect(note).not.toHaveAttribute('hidden', '');
+            await expect(note).toHaveCSS('height', '0px');
+            await expect(note).toHaveCSS('opacity', '0');
           } else expect(Math.abs(size.table - size.viewport)).toBeLessThanOrEqual(1);
         }
       }
