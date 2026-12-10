@@ -5,6 +5,15 @@
   "note": "Registry membership is not a PASS. Add tests and stable entries; never delete history to obtain green.",
   "regressions": [
     {
+      "id": "ER-footer-malformed-host",
+      "recorded_scope": "1.5.2",
+      "contract": "Recover the rate-information dialog after a malformed theme footer link splits it, keep intact dialogs unchanged, and avoid errors for incomplete markup.",
+      "tests": [
+        "tests/browser/footer-malformed-host.spec.js"
+      ],
+      "status": "registered"
+    },
+    {
       "id": "ER-number-formatting",
       "recorded_scope": "1.3.2 baseline",
       "contract": "Keep integer zeros, eight formats, precision, separators and signs.",

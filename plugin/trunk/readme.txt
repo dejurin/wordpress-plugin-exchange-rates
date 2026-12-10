@@ -5,7 +5,7 @@ Donate link: https://currencyrate.today/
 Requires at least: 5.6
 Requires PHP: 5.6
 Tested up to: 7.2
-Stable tag: 1.5.1
+Stable tag: 1.5.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -572,6 +572,10 @@ Alternative market rates, such as Argentina's dollar blue, are selected through 
 
 == Changelog ==
 
+= 1.5.2 =
+* Restore the exchange-rate information dialog when malformed theme footer markup splits its contents, and keep those contents out of the page footer.
+* Keep static rate captions usable if the information dialog cannot open.
+
 = 1.5.1 =
 * Wrap badge attribution inside narrow columns without changing wider badge layouts.
 * Keep currency names readable in narrow tables with history by wrapping between words and keeping the remaining columns scrollable with the keyboard.
@@ -735,6 +739,9 @@ Alternative market rates, such as Argentina's dollar blue, are selected through 
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.5.2 =
+Fixes the rate-information dialog on affected themes. No settings or data migration is needed.
 
 = 1.5.1 =
 Fixes narrow table and badge layouts and footer styling with WP Rocket. No settings or data migration is needed.

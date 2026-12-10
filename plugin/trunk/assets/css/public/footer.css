@@ -83,6 +83,11 @@
     background:var(--er-badge-compact-bg, transparent)!important;
 }
 
+/* An unclosed theme link can reparent these sections before the script runs. */
+body > dl.er-dialog-details,
+body > section.er-dialog-disclaimer,
+body > footer.er-dialog-plugin{display:none!important}
+
 /* Keep theme display rules from revealing a closed dialog. */
 #exchange-rates-information:not([open]),#exchange-rates-information[hidden]{display:none!important}
 #exchange-rates-information[open]{display:block!important}

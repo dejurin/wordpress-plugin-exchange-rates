@@ -25,6 +25,14 @@ Read public pages only. Reproduce their relevant wrapper widths, typography, the
 
 **Strict visual gate:** existing widget bodies retain configured dimensions, alignment, typography, currency order, flags, colors, borders, input/result behavior and surrounding-page layout. Approved footer changes may change the footer's own height, but must not clip data, overlap neighbors, move controls outside their wrapper or override unrelated theme elements. Any unavoidable additional change needs an explicit documented maintainer decision before release. Snapshot approval cannot silently enlarge this allowance.
 
+### Visual acceptance on existing sites is required for every release
+
+This gate applies to hotfixes as well as feature releases. Before publication, run the locally maintained acceptance list, including known problem pages and healthy controls. For each comparable page, retain the exact URL, capture time, version evidence and side-by-side captures of the previous public build and the exact candidate under matching desktop and mobile conditions. Check the actual widget in context, including the closed and open information dialog where applicable, and inspect the surrounding page for leaks, clipping, overlaps and moved controls. Confirm the displayed widget is ours before comparing its appearance. The maintainer reviews the visual evidence before publication.
+
+Track public widget presence independently of visual and functional results. A site can replace our badge with a visually similar one in the shared footer, even while our old asset URL still responds. Compare the live document and browser DOM with the previous capture; inspect widget identifiers, asset references and the corresponding visible region. If the widget is missing or replaced, check another relevant public page when available and record **missing/replaced** rather than PASS. A cached page, a blocked request, an HTTP error or insufficient evidence is **not verified**, not a pass or proof of removal. Do not infer uninstallation, the owner's motive, or a release regression from disappearance alone. Keep the curated URL list, captures and site-specific notes local and untracked.
+
+After publication, recheck the same known problem pages and healthy controls when the new version is observable. Separate confirmed fixes, newly observed regressions, missing/replaced widgets and pages still on an old or unverified version. Never count an absent widget as an improvement.
+
 Retain each reproduced scenario in the permanent regression collection. Never update public sites, access their administration, send forms or import private data for this phase.
 
 ## Phase 3 — LocalWP

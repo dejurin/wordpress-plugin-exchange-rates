@@ -17,6 +17,12 @@ This contract applies to all future repository and plugin development, including
 - The current declared minimums are WordPress 5.6 and PHP 5.6. Use syntax and APIs available on those versions; native types must not raise the minimum implicitly. Use PHPDoc where newer type syntax is unavailable. A minimum-version change requires an explicit compatibility decision, matching metadata, documentation and CI updates.
 - Keep the historical [1.3.2 baseline manifest](docs/baseline-1.3.2.json) immutable. Future plugin changes are expected to differ from it; never rewrite the manifest to hide differences.
 
+### Backward compatibility at design time
+
+- Before choosing or implementing a new approach, compare it with the latest public release and the current architecture. Identify what existing sites rely on and what would change, including affected rendering paths, asset loading and initialization, integrations, and saved content or data. Do not use an unreleased branch as the only baseline.
+- Check the proposal against representative existing sites or faithful local fixtures before adopting it. Cover both the reported case and sites where the current release already behaves correctly. Include relevant themes, optimizers, browsers, and supported WordPress/PHP versions as appropriate; check saved widgets, shortcodes, blocks, settings, and upgrade behavior when affected. Do not change a live site to run this comparison.
+- Record the baseline, affected contracts, expected differences, and remaining unknowns in the plan. If an approach breaks existing supported behavior or a material compatibility risk remains unverified, revise it or seek an explicit maintainer decision before adopting it. Repeat the relevant comparisons on the exact release artifact; a successful prototype is not release evidence.
+
 ## Production safety and regression prevention
 
 The plugin is already in production, with approximately 800 active users reported by the maintainer. Protecting existing sites, saved content and settings takes precedence over implementation speed or cleanup. These requirements apply to fixes, refactoring and dependency changes as well as new features.
@@ -29,7 +35,7 @@ The plugin is already in production, with approximately 800 active users reporte
 - Prefer backward-compatible, additive storage changes. Any necessary migration must be repeatable, tested against existing data and accompanied by a verified recovery procedure. Check whether the previous plugin version can read the resulting data; a code revert alone is not a data rollback.
 - Record regression, upgrade and compatibility results against the exact reviewed revision. Before a release is considered ready, validate the packaged ZIP on both a fresh installation and an upgrade from the released version, including rollback in the isolated environment. Missing, failing or unverified required checks block readiness; explicitly report coverage gaps and residual risks instead of claiming that regressions are impossible.
 
-The [three-phase release acceptance contract](docs/acceptance/release-gates.md) is mandatory: accumulated regressions and native upgrade/rollback, strict existing-site visual compatibility, and an actual LocalWP check. Keep evidence tied to the reviewed artifact; unresolved required gates block readiness.
+The [three-phase release acceptance contract](docs/acceptance/release-gates.md) is mandatory: accumulated regressions and native upgrade/rollback, strict existing-site visual compatibility, and an actual LocalWP check. Keep evidence tied to the reviewed artifact; unresolved required gates block readiness. Every release, including a hotfix, requires maintainer-reviewed before/after visual evidence from comparable existing-site scenarios. Verify that our widget is still present; a missing or replaced widget does not count as passing.
 
 ## WordPress conventions and maintainability
 
