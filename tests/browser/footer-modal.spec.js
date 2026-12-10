@@ -74,11 +74,15 @@ for (const width of [320, 390, 1064]) {
       await expect(dialog).toHaveAccessibleName('Exchange Rates');
       await expect(dialog.locator('.er-dialog-search-marker, .er-dialog-plugin-id')).toHaveCount(0);
       await expect(dialog).not.toContainText(/\[WP_ExchangeRates\]|\[ExchangeRatesWP\]|\[PluginID: WP_exchange-rates\]/);
-      expect(await dialog.locator('.er-dialog-heading').evaluate(heading => {
-        const title = heading.querySelector('h2').getBoundingClientRect();
-        const bounds = heading.getBoundingClientRect();
-        return title.width > 0 && title.left >= bounds.left - 1 && title.right <= bounds.right + 1 &&
-          heading.scrollWidth <= heading.clientWidth + 1;
+      expect(await dialog.locator('.er-dialog-head').evaluate(head => {
+        const heading = head.querySelector('h2');
+        const title = heading.getBoundingClientRect();
+        const close = head.querySelector('.er-dialog-close').getBoundingClientRect();
+        const bounds = head.closest('dialog').getBoundingClientRect();
+        return title.width > 0 && (title.right <= close.left + 1 || close.right <= title.left + 1) &&
+          heading.scrollWidth <= heading.clientWidth + 1 &&
+          [title, close].every(rect => rect.left >= bounds.left && rect.right <= bounds.right &&
+            rect.top >= bounds.top && rect.bottom <= bounds.bottom);
       })).toBe(true);
       expect(await dialog.locator('.er-dialog-plugin-identity').evaluate(identity => {
         const bounds = identity.getBoundingClientRect();
