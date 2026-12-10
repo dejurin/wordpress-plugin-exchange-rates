@@ -49,7 +49,11 @@ for (const width of [320, 390, 1064]) {
       await expect(dialog.locator('h2')).toBeFocused();
       await expect(dialog.locator('[data-er-modal-date]')).toHaveAttribute('datetime', new Date(date).toISOString());
       await expect(dialog.locator('[data-er-modal-date]')).toContainText('UTC');
-      await expect(dialog.locator('.er-dialog-details dt')).toHaveText(['Source', 'Check:', 'Latest change:']);
+      const sameProvider = await opener.getAttribute('data-source-url') === 'https://currencyrate.today/';
+      await expect(dialog.locator('.er-dialog-details dt')).toHaveText([
+        sameProvider ? 'Source/API:' : 'Source', 'Check:', 'Latest change:',
+      ]);
+      await expect(dialog.locator('.er-dialog-api')).toHaveCount(sameProvider ? 0 : 1);
       await expect(dialog.locator('[data-er-modal-recorded]')).toHaveAttribute('datetime', new Date(await opener.getAttribute('data-recorded-at')).toISOString());
       for (const row of await dialog.locator('.er-dialog-details > div').all()) {
         expect(await row.evaluate(node => {

@@ -99,9 +99,9 @@ async function replaceCSS(page, css) {
 }
 
 async function capture(page) {
-  // Finish transitions before collecting pixel and computed-style evidence.
-  const options = { fullPage: true, animations: 'disabled', caret: 'hide' };
-  const pixels = await page.screenshot(options);
+  // Filling a narrow table can scroll the page. Measure both versions at
+  // the same scroll position before the full-page screenshot can change it.
+  await page.evaluate(() => window.scrollTo({ left: 0, top: 0, behavior: 'instant' }));
   const elements = await page.locator('.cr-exchange-rates, .cr-exchange-rates *').evaluateAll(nodes => nodes.filter(node => !node.closest('.er-a11y-sr-only')).map(node => {
     const style = getComputedStyle(node);
     const bounds = node.getBoundingClientRect();
@@ -115,6 +115,7 @@ async function capture(page) {
       styles: Object.fromEntries(Array.from(style, name => [name, style.getPropertyValue(name)])),
     };
   }));
+  const pixels = await page.screenshot({ fullPage: true, animations: 'disabled', caret: 'hide' });
   return { pixels, elements };
 }
 
