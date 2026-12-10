@@ -1,8 +1,23 @@
-# Release preparation: 1.5.0
+# Exchange Rates release status
 
-## Current merged candidate: package frozen, publication deferred
+## Published 1.5.2
 
-The [current release handoff](releases/1.5.0-handoff.md) is the publication
+WordPress.org SVN published 1.5.2 on December 10, 2026 in [r3859170](https://plugins.svn.wordpress.org/!svn/rvr/3859170/exchange-rates/tags/1.5.2/readme.txt). All 1,198 files match the accepted package and the release source at `4d423c4`.
+
+| Archive | SHA-256 |
+| --- | --- |
+| [Public WordPress.org ZIP](https://downloads.wordpress.org/plugin/exchange-rates.1.5.2.zip) | `fa06bed69bf6ccd9a83e4a54ddbb679249370cabdf5cd41188424b82774cd47f` |
+| Reviewed deterministic ZIP | `cd6046a19d908d70307fb11ffa16f0aeeb2993a3e4d5cc3670c35c9409f55879` |
+
+The hotfix restores the information dialog when malformed theme footer markup splits its contents. See the [plugin changelog](../plugin/trunk/readme.txt) for the 1.5.1 compatibility changes.
+
+`release/1.6.0` is the development branch. Its Gutenberg and WooCommerce work still requires acceptance of a final candidate.
+
+## Historical 1.5.0 preparation
+
+### Merged 1.5.0 candidate
+
+The [1.5.0 release handoff](releases/1.5.0-handoff.md) is the publication
 reference. [PR #42](https://github.com/dejurin/wordpress-plugin-exchange-rates/pull/42)
 is merged into `main` at `0cd1eb3075ca0013d7266b35b4f5dc5dce4157b1`, with plugin
 subtree `540f9e6f69e1a29dfc24e273b5643cea70e0a57b`.

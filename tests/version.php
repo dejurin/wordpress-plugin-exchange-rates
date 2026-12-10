@@ -33,6 +33,7 @@ namespace {
 	function esc_html_e( $text, $domain ) { echo esc_html( $text ); }
 	function esc_attr_e( $text, $domain ) { echo esc_attr( $text ); }
 	function add_action() {}
+	function add_filter() {}
 	function wp_date( $format, $timestamp ) {
 		return gmdate( $format, $timestamp );
 	}

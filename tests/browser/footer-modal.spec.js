@@ -60,24 +60,21 @@ for (const width of [320, 390, 1064]) {
             (label.right <= value.left + 1 || label.bottom <= value.top + 1);
         })).toBe(true);
       }
-      await expect(dialog.locator('.er-dialog-disclaimer p')).toHaveText(disclaimer);
-      await expect(dialog.locator('.er-dialog-disclaimer')).not.toContainText('[WP_ExchangeRates]');
-      await expect(dialog.locator('.er-dialog-head .er-dialog-heading .er-dialog-search-marker')).toHaveText('[WP_ExchangeRates]');
-      await expect(dialog.locator('h2')).toHaveText('Data details');
-      await expect(dialog.locator('footer')).not.toContainText('[WP_ExchangeRates]');
-      expect((await dialog.textContent()).split('[WP_ExchangeRates]')).toHaveLength(2);
-      await expect(dialog).not.toContainText('[ExchangeRatesWP]');
-      await expect(dialog.locator('a').filter({ hasText: '[WP_ExchangeRates]' })).toHaveCount(0);
+      const paragraph = dialog.locator('.er-dialog-disclaimer p');
+      const disclaimerText = await paragraph.evaluate(node => {
+        const copy = node.cloneNode(true);
+        copy.querySelectorAll('img[alt]').forEach(image => image.replaceWith(image.alt));
+        return copy.textContent.trim();
+      });
+      expect(disclaimerText).toBe(`🔌 WP_Plugin: ${disclaimer}`);
+      await expect(dialog).toHaveAccessibleName('Exchange Rates');
+      await expect(dialog.locator('.er-dialog-search-marker, .er-dialog-plugin-id')).toHaveCount(0);
+      await expect(dialog).not.toContainText(/\[WP_ExchangeRates\]|\[ExchangeRatesWP\]|\[PluginID: WP_exchange-rates\]/);
       expect(await dialog.locator('.er-dialog-heading').evaluate(heading => {
-        const title = heading.querySelector('h2');
-        const marker = heading.querySelector('.er-dialog-search-marker');
-        const titleBounds = title.getBoundingClientRect();
-        const markerBounds = marker.getBoundingClientRect();
+        const title = heading.querySelector('h2').getBoundingClientRect();
         const bounds = heading.getBoundingClientRect();
-        return Boolean(title.compareDocumentPosition(marker) & Node.DOCUMENT_POSITION_FOLLOWING) &&
-          markerBounds.top >= titleBounds.bottom - 1 && markerBounds.height > 0 &&
-          markerBounds.left >= bounds.left - 1 && markerBounds.right <= bounds.right + 1 &&
-          markerBounds.bottom <= bounds.bottom + 1 && heading.scrollWidth <= heading.clientWidth + 1;
+        return title.width > 0 && title.left >= bounds.left - 1 && title.right <= bounds.right + 1 &&
+          heading.scrollWidth <= heading.clientWidth + 1;
       })).toBe(true);
       expect(await dialog.locator('.er-dialog-plugin-identity').evaluate(identity => {
         const bounds = identity.getBoundingClientRect();

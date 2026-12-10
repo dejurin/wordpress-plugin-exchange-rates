@@ -6,24 +6,19 @@ const path = require('node:path');
 
 const root = path.resolve(__dirname, '../..');
 const stylesheet = 'plugin/trunk/assets/css/public/style.css';
-// CSS parity uses published behavior so the candidate's table-fit observers do
-// not mutate the legacy fixture while its stylesheet is being exchanged.
-// Current behavior is covered by table-fit, table-layout, table-history-input
-// and footer-modal tests, which keep the candidate JavaScript.
-const publishedScript = execFileSync('git', [
-  'show', '4555660d7eb50a5c90e76828e02950eb5f60801a:plugin/trunk/assets/js/public/common.js',
-], { cwd: root }).toString();
+// Keep the released script and stylesheet pinned to the verified 1.5.2 payload.
 const references = {
-  release: 'cb097af1d04153dd8132a6a0214642491b5c5557',
+  release: '4d423c4d834f5e77de1c2155bbf9cb164a7fc19e',
   legacy: 'e2fa9407b8068a3c8b34400a938da4962d30c43f',
 };
 const reference = process.env.CSS_REFERENCE || 'release';
 if (!Object.hasOwn(references, reference)) throw new Error('Unknown CSS reference.');
-// Apply only the documented intentional corrections to the immutable reference.
-// The focused visual regressions independently check cross-cell alignment,
-// bounded badges/captions and the select arrow lane on real WordPress markup.
-// Everything outside these corrections must retain exact CSS/pixel parity.
-const beforeCSS = execFileSync('git', ['show', `${references[reference]}:${stylesheet}`], { cwd: root }).toString() + `
+const publishedFile = relativePath => execFileSync(
+  'git', ['show', `${references[reference]}:${relativePath}`], { cwd: root },
+).toString();
+const publishedScript = publishedFile('plugin/trunk/assets/js/public/common.js');
+// The legacy comparison keeps its original, documented compatibility adjustments.
+const beforeCSS = publishedFile(stylesheet) + (reference === 'legacy' ? `
 .cr-exchange-rates .widget-exchange-rates-currency-converter input,
 .cr-exchange-rates .widget-exchange-rates-currency-converter select,
 .cr-exchange-rates .widget-exchange-rates-currency-converter button.swap { box-sizing: border-box; }
@@ -79,7 +74,7 @@ const beforeCSS = execFileSync('git', ['show', `${references[reference]}:${style
 .cr-exchange-rates .widget-exchange-rates-currency-table.table-responsive::-webkit-scrollbar-track {
   background: #edf0f3;
 }
-`;
+` : '');
 const afterCSS = fs.readFileSync(path.join(root, stylesheet), 'utf8');
 const digest = value => createHash('sha256').update(value).digest('hex');
 const directions = reference === 'legacy' ? ['ltr'] : ['ltr', 'rtl'];
@@ -156,8 +151,7 @@ test.beforeEach(async ({ page, baseURL }) => {
       return route.fulfill({ contentType: 'text/css', body: beforeCSS });
     }
     // Actual historical installations must keep their own script and PNG markup.
-    if (reference === 'release' && url.searchParams.get('ver') === '1.5.0' &&
-        url.pathname.endsWith('/exchange-rates/assets/js/public/common.js')) {
+    if (reference === 'release' && url.pathname.endsWith('/exchange-rates/assets/js/public/common.js')) {
       return route.fulfill({ contentType: 'text/javascript', body: publishedScript });
     }
     return route.continue();
@@ -183,7 +177,7 @@ for (const direction of directions) {
           });
           // Preserve exact CSS parity for cached legacy markup. Current table
           // layout intentionally changes and has dedicated table-layout tests.
-          await page.evaluate(() => {
+          if (reference === 'legacy') await page.evaluate(() => {
             document.querySelectorAll('.exchange-rates-table-short-title').forEach(node => node.remove());
             document.querySelectorAll('.exchange-rates-table-full-title').forEach(node => {
               node.replaceWith(...node.childNodes);
